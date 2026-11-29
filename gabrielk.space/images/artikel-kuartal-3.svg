@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#073b8f"/><stop offset="1" stop-color="#1d6de6"/></linearGradient><pattern id="p" width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#fff" opacity=".18"/></pattern></defs>
+ <rect width="900" height="520" fill="url(#g)"/><rect width="900" height="520" fill="url(#p)"/>
+ <path d="M0 420 Q220 330 410 430 T900 390 V520 H0Z" fill="#fff" opacity=".08"/>
+ <g fill="#fff" font-family="Arial,sans-serif"><text x="72" y="95" font-size="32" font-weight="700" letter-spacing="5">ASTRA</text><text x="72" y="210" font-size="27" opacity=".82">LAPORAN KEUANGAN</text><text x="72" y="285" font-size="64" font-weight="800">KUARTAL III</text><text x="72" y="365" font-size="58" font-weight="800">2026</text><text x="72" y="455" font-size="22" opacity=".8">PT ASTRA INTERNATIONAL TBK</text></g>
+ <circle cx="760" cy="120" r="62" fill="#f7c94b"/><path d="M760 70v100M710 120h100" stroke="#073b8f" stroke-width="8" opacity=".5"/>
+ </svg>
