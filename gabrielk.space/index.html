@@ -10,7 +10,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
     @keyframes marquee { to { transform: translateX(-50%); } }
-    html { scroll-padding-top: 6rem; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-padding-top: 6rem; }
+    main section { max-width: 100%; }
     .reveal { opacity: 0; transform: translateY(24px); transition: .7s ease; }
     .reveal.show { opacity: 1; transform: none; }
     #kontak { background: #176fe0; }
@@ -20,7 +21,7 @@
   </style>
 </head>
 
-<body class="overflow-x-clip bg-white font-['Poppins',sans-serif] text-slate-800 antialiased">
+<body class="bg-white font-['Poppins',sans-serif] text-slate-800 antialiased">
 
   <!-- PRELOADER -->
   <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-8 bg-linear-to-br from-[#0b3f9e] to-[#1d6de6] transition-opacity duration-700">
@@ -47,17 +48,17 @@
   <!-- HEADER -->
   <header id="header" class="pointer-events-none fixed inset-x-0 top-0 z-40 transition">
     <div id="progress" class="h-1 origin-left scale-x-0 bg-[#f6c343]"></div>
-    <div class="flex items-center justify-between p-3 md:items-start md:p-0">
-      <a href="#beranda" class="pointer-events-auto block p-2 md:rounded-br-[2.5rem] md:bg-white md:px-12 md:py-7 md:shadow-sm">
-        <img src="images/astra-logo-biru.svg" alt="Logo Astra" class="h-8 w-auto brightness-0 invert md:h-11 md:filter-none" />
+    <div class="flex w-full max-w-full items-center justify-between p-3 md:items-start md:p-0">
+      <a href="#beranda" class="pointer-events-auto block p-1.5 md:rounded-br-[2.5rem] md:bg-white md:px-12 md:py-7 md:shadow-sm">
+        <img src="images/astra-logo-biru.svg" alt="Logo Astra" class="h-7 w-auto brightness-0 invert md:h-11 md:filter-none" />
       </a>
-      <div class="pointer-events-auto flex items-center gap-2.5 md:mt-6 md:mr-20 md:gap-5">
+      <div class="pointer-events-auto flex items-center gap-2 md:mt-6 md:mr-20 md:gap-5">
         <nav aria-label="Pilihan bahasa" class="flex rounded-full bg-white/95 p-1 text-xs font-semibold shadow-sm md:p-2 md:text-base">
           <a href="https://www.astra.co.id/" class="grid size-8 place-items-center rounded-full bg-slate-200/70 md:size-12 md:bg-white">ID</a>
           <a href="https://www.astra.co.id/en" class="grid size-8 place-items-center rounded-full hover:bg-slate-100 md:size-12">EN</a>
         </nav>
-        <button id="btn-menu" onclick="toggleModal('menu', true)" aria-label="Buka menu" class="grid size-11 place-items-center rounded-full bg-white text-slate-900 shadow-sm hover:bg-slate-100 md:size-16">
-          <svg class="size-6 md:size-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <button id="btn-menu" onclick="toggleModal('menu', true)" aria-label="Buka menu" class="grid size-10 place-items-center rounded-full bg-white text-slate-900 shadow-sm hover:bg-slate-100 md:size-16">
+          <svg class="size-5 md:size-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
       </div>
     </div>
@@ -84,14 +85,14 @@
 
   <main>
     <!-- HERO -->
-    <section id="beranda" class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#0b4fa6] text-white">
+    <section id="beranda" class="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#0b4fa6] text-white">
       <img src="images/hero-astra-reference.jpg" alt="" fetchpriority="high" class="absolute inset-0 -z-20 size-full object-cover object-[72%_center] lg:object-[86%_100%]" />
       <div class="absolute inset-0 -z-10 bg-linear-to-b from-[#042462]/40 via-[#042462]/30 to-[#042462]/80 lg:bg-linear-to-r lg:from-[#042462]/45 lg:via-transparent lg:to-transparent"></div>
 
-      <div class="mx-auto flex w-full max-w-[120rem] flex-1 flex-col justify-end gap-8 px-5 pt-28 pb-8 md:justify-between lg:px-24 lg:pt-40 lg:pb-14">
-        <div class="max-w-2xl">
+      <div class="mx-auto flex w-full max-w-[120rem] flex-1 flex-col justify-end gap-6 px-5 pt-28 pb-6 md:justify-between lg:px-24 lg:pt-40 lg:pb-14">
+        <div class="w-full max-w-2xl">
           <img src="images/logo-70-tahun.svg" alt="Logo 70 Tahun Astra" class="mb-6 hidden w-28 md:block lg:w-32" />
-          <h1 class="text-3xl leading-tight font-bold sm:text-5xl lg:text-6xl">Berkarya dan Tumbuh Bersama Indonesia</h1>
+          <h1 class="text-3xl leading-tight font-bold break-words sm:text-5xl lg:text-6xl">Berkarya dan Tumbuh Bersama Indonesia</h1>
           <p class="mt-4 max-w-lg text-base text-white/95 sm:text-xl">Menuju tujuh dekade, Astra terus menjadi bagian dari berbagai perjalanan yang membawa manfaat bagi Indonesia.</p>
           <a href="https://www.youtube.com/watch?v=NPs1nW5JlsA" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-3 rounded-full bg-white py-2.5 pr-3 pl-5 font-semibold text-[#1d6de6] shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50">
             Lihat Videonya
@@ -100,20 +101,20 @@
         </div>
 
         <!-- HITUNG MUNDUR -->
-        <div role="timer" class="self-stretch rounded-3xl border border-white/80 bg-white/65 px-4 py-5 text-center text-[#0b55c9] shadow-xl backdrop-blur-md sm:self-start sm:px-10">
-          <div class="grid grid-cols-4 gap-2 sm:gap-8">
-            <div><span id="cd-hari" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[11px] font-bold uppercase sm:text-xs">Hari</span></div>
-            <div><span id="cd-jam" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[11px] font-bold uppercase sm:text-xs">Jam</span></div>
-            <div><span id="cd-menit" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[11px] font-bold uppercase sm:text-xs">Menit</span></div>
-            <div><span id="cd-detik" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[11px] font-bold uppercase sm:text-xs">Detik</span></div>
+        <div role="timer" class="w-full self-stretch rounded-3xl border border-white/80 bg-white/65 px-3 py-4 text-center text-[#0b55c9] shadow-xl backdrop-blur-md sm:w-auto sm:self-start sm:px-10 sm:py-5">
+          <div class="grid grid-cols-4 gap-1 sm:gap-8">
+            <div><span id="cd-hari" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Hari</span></div>
+            <div><span id="cd-jam" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Jam</span></div>
+            <div><span id="cd-menit" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Menit</span></div>
+            <div><span id="cd-detik" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Detik</span></div>
           </div>
-          <h2 id="judul-hitung" class="mt-3 text-base font-semibold sm:text-xl">Menuju 70 Tahun Astra</h2>
+          <h2 id="judul-hitung" class="mt-2.5 text-base font-semibold sm:text-xl">Menuju 70 Tahun Astra</h2>
         </div>
       </div>
     </section>
 
     <!-- TICKER SOSIAL MEDIA -->
-    <div class="overflow-hidden bg-[#1d6de6] py-3.5 text-sm font-semibold whitespace-nowrap text-white">
+    <div class="w-full overflow-hidden bg-[#1d6de6] py-3.5 text-sm font-semibold whitespace-nowrap text-white">
       <div id="ticker-track" class="flex w-max animate-[marquee_45s_linear_infinite] hover:[animation-play-state:paused]"></div>
     </div>
 
@@ -139,8 +140,8 @@
     <section id="sekilas" class="bg-[#1d6de6] py-20 text-white lg:py-28">
       <div class="reveal mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:px-12">
         <div class="self-start lg:sticky lg:top-32">
-          <h2 class="text-5xl font-bold lg:text-6xl">Sekilas Astra</h2>
-          <p class="mt-6 text-xl leading-relaxed">Sejahtera bersama Bangsa menjadi cita-cita Astra sejak didirikan di Jakarta pada 1957. Berlandaskan Semangat Astra Terpadu Untuk (SATU) Indonesia, Astra berperan aktif mewujudkan kesejahteraan masyarakat.</p>
+          <h2 class="text-4xl font-bold sm:text-5xl lg:text-6xl">Sekilas Astra</h2>
+          <p class="mt-6 text-lg leading-relaxed sm:text-xl">Sejahtera bersama Bangsa menjadi cita-cita Astra sejak didirikan di Jakarta pada 1957. Berlandaskan Semangat Astra Terpadu Untuk (SATU) Indonesia, Astra berperan aktif mewujudkan kesejahteraan masyarakat.</p>
           <a href="https://www.astra.co.id/about-astra" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-lg font-medium text-slate-800 hover:bg-slate-100">Baca Sejarah Astra &rarr;</a>
         </div>
         <div id="sekilas-cards" class="grid gap-6"></div>
@@ -252,7 +253,7 @@
         <h2 class="text-4xl font-bold sm:text-5xl">Terhubung dengan Kami</h2>
         <p class="mt-4 text-lg text-white/95">Jadilah bagian dari komunitas kami yang bersemangat dan saling terhubung dalam visi masa depan yang berkelanjutan.</p>
         <div class="mt-8 flex flex-wrap items-center gap-4">
-          <div id="sosmed-links" class="flex gap-2.5"></div>
+          <div id="sosmed-links" class="flex flex-wrap gap-2.5"></div>
           <a href="https://www.astra.co.id/contact-us" target="_blank" class="rounded-full bg-white px-6 py-3 font-semibold text-slate-900 hover:bg-slate-100">Kontak Kami &rsaquo;</a>
         </div>
       </div>
@@ -286,7 +287,7 @@
       ["324 Anak Perusahaan & Entitas Asosiasi.", "Tersebar melalui tujuh lini bisnis utama di seluruh Indonesia."],
       ["3,01 Juta Penerima Manfaat.", "Melalui program unggulan SATU Indonesia Awards, Desa Sejahtera Astra, dan sembilan Yayasan Astra."]
     ];
-    document.getElementById("sekilas-cards").innerHTML = sekilas.map(([h, p]) => `<article class="rounded-3xl bg-white p-8 text-slate-800 shadow-sm"><h3 class="text-2xl font-bold text-[#1d6de6] lg:text-4xl">${h}</h3><p class="mt-3 text-slate-600">${p}</p></article>`).join("");
+    document.getElementById("sekilas-cards").innerHTML = sekilas.map(([h, p]) => `<article class="rounded-3xl bg-white p-7 text-slate-800 shadow-sm sm:p-8"><h3 class="text-2xl font-bold break-words text-[#1d6de6] lg:text-4xl">${h}</h3><p class="mt-3 text-slate-600">${p}</p></article>`).join("");
 
     const tripleP = [
       ["Portfolio", "#1d6de6", "images/ikon-portfolio.png", "https://www.astra.co.id/", "Astra bertransisi menuju perusahaan yang lebih sustainable dan resilient untuk bumi dan masyarakat."],
