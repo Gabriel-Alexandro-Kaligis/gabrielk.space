@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Me | Astra &amp; Gabriel Alexandro Kaligis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-padding-top: 6rem; }
+    #kontak { background: #176fe0; }
+    .footer-art { background: url("images/BG-Footer.jpg") center top / 100% 100% no-repeat; }
+    @media (max-width: 767px) { .footer-art { background-size: auto 390px; background-position: 28% top; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+
+<body class="bg-slate-50 font-['Poppins',sans-serif] text-slate-800 antialiased">
+
+  <!-- HEADER -->
+  <header id="header" class="pointer-events-none fixed inset-x-0 top-0 z-40 transition">
+    <div id="progress" class="h-1 origin-left scale-x-0 bg-[#f6c343]"></div>
+    <div class="flex w-full max-w-full items-center justify-between p-3 md:items-start md:p-0">
+      <a href="index.html" class="pointer-events-auto block rounded-full bg-white/95 px-3.5 py-2 shadow-sm md:rounded-none md:rounded-br-[2.5rem] md:bg-white md:px-7 md:py-5 lg:px-10 lg:py-6">
+        <img src="images/astra-logo-biru.svg" alt="Astra Logo" class="h-6 w-auto md:h-9 lg:h-11" />
+      </a>
+      <div class="pointer-events-auto flex items-center gap-2 md:mt-5 md:mr-5 lg:mt-6 lg:mr-14 lg:gap-3">
+        <nav id="desktop-nav" aria-label="Main Menu" class="hidden items-center gap-0.5 rounded-full bg-white/95 p-1 text-xs font-semibold text-slate-700 shadow-sm md:flex lg:gap-1 lg:p-1.5 lg:text-sm"></nav>
+        <nav aria-label="Language Selector" class="flex rounded-full bg-white/95 p-1 text-xs font-semibold shadow-sm md:p-1.5 lg:text-sm">
+          <a href="https://www.astra.co.id/" target="_blank" rel="noopener noreferrer" class="grid size-8 place-items-center rounded-full transition hover:bg-slate-100 md:size-9 lg:size-10">ID</a>
+          <a href="https://www.astra.co.id/en" target="_blank" rel="noopener noreferrer" class="grid size-8 place-items-center rounded-full bg-slate-200/70 transition hover:bg-slate-200 md:size-9 md:bg-white lg:size-10">EN</a>
+        </nav>
+        <button id="btn-menu" onclick="toggleModal('menu', true)" aria-label="Open menu" class="grid size-10 place-items-center rounded-full bg-white text-slate-900 shadow-sm transition duration-200 ease-out hover:scale-105 hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1d6de6]/30 active:scale-95 md:size-12 lg:size-14">
+          <svg class="size-5 md:size-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN NAVIGATION DRAWER -->
+    <nav id="menu" aria-label="Fullscreen Menu" class="pointer-events-auto fixed inset-0 z-50 hidden overflow-y-auto bg-[#0b3f9e] p-6 text-white opacity-0 transition-opacity duration-300 lg:px-12">
+      <div class="mx-auto flex min-h-full max-w-7xl flex-col">
+        <div class="flex items-center justify-between">
+          <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Astra Logo" class="h-10 lg:h-12" />
+          <button onclick="toggleModal('menu', false)" aria-label="Close menu" class="grid size-12 place-items-center rounded-full bg-white text-2xl font-bold text-[#0b3f9e] transition duration-200 ease-out hover:scale-105 active:scale-95">&times;</button>
+        </div>
+        <div class="mt-10 grid gap-10 lg:grid-cols-2">
+          <div>
+            <p class="mb-4 text-xs font-bold tracking-[0.2em] text-blue-200 uppercase">Project Pages</p>
+            <ul id="drawer-pages" class="grid gap-2 text-2xl font-bold sm:text-3xl lg:text-4xl"></ul>
+          </div>
+          <div>
+            <p class="mb-4 text-xs font-bold tracking-[0.2em] text-blue-200 uppercase">Homepage Sections</p>
+            <ul id="nav-links" class="grid gap-2 text-xl font-semibold sm:text-2xl"></ul>
+          </div>
+        </div>
+        <div class="mt-auto pt-12 text-sm text-white/75">
+          <div class="mb-4 flex flex-wrap gap-6 text-base font-semibold text-white">
+            <a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">FTI UNAI &nearr;</a>
+            <a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">UNAI Website &nearr;</a>
+            <a href="https://www.astra.co.id/en/contact-us" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Contact Astra</a>
+            <a href="https://www.astra.co.id/en/privacy-notice" target="_blank" rel="noopener noreferrer" class="underline-offset-4 hover:underline">Privacy Notice</a>
+          </div>
+          Copyright PT Astra International 2026.
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO BANNER -->
+    <section class="relative overflow-hidden bg-linear-to-br from-[#08307a] via-[#0b4fa6] to-[#1d6de6] pt-28 pb-16 text-white md:pt-36 md:pb-20">
+      <div class="mx-auto max-w-7xl px-6 lg:px-12">
+        <span class="inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold tracking-widest uppercase">About Me</span>
+        <h1 class="mt-4 text-3xl leading-tight font-bold sm:text-5xl">About Me &amp; Class Reflection</h1>
+        <p class="mt-4 max-w-2xl text-base text-blue-100 sm:text-lg">Personal profile of the developer and honest reflections from the Web Development course at FTI UNAI.</p>
+      </div>
+    </section>
+
+    <!-- BIODATA CARD -->
+    <section class="py-14 lg:py-20">
+      <div class="mx-auto max-w-7xl px-6 lg:px-12">
+        <div class="grid items-start gap-8 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-[320px_1fr] lg:gap-12">
+          <!-- PROFILE PHOTO -->
+          <div class="mx-auto w-full max-w-[300px] lg:mx-0">
+            <div class="overflow-hidden rounded-3xl border-4 border-blue-50 bg-slate-100 shadow-md transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl">
+              <img src="images/foto-gabriel.jpg" alt="Photograph of Gabriel Alexandro Kaligis" class="aspect-square w-full object-cover object-top" />
+            </div>
+            <div class="mt-4 rounded-2xl bg-blue-50 p-4 text-center">
+              <p class="text-sm font-bold text-[#0b3f9e]">Gabriel Alexandro Kaligis</p>
+              <p class="mt-0.5 text-xs text-slate-600">NIM 2581026 &bull; Informatics Engineering, FTI UNAI</p>
+            </div>
+          </div>
+
+          <!-- PERSONAL INFORMATION -->
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">Personal Information</h2>
+              <p class="mt-1 text-sm text-slate-500">Student identity details for this final project.</p>
+            </div>
+
+            <dl class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition duration-200 ease-out hover:border-blue-200 hover:bg-blue-50/40">
+                <dt class="text-xs font-bold tracking-wider text-slate-500 uppercase">Name</dt>
+                <dd class="mt-1 text-base font-semibold text-slate-900">Gabriel Alexandro Kaligis</dd>
+              </div>
+              <div class="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition duration-200 ease-out hover:border-blue-200 hover:bg-blue-50/40">
+                <dt class="text-xs font-bold tracking-wider text-slate-500 uppercase">Student ID (NIM)</dt>
+                <dd class="mt-1 text-base font-semibold text-[#1d6de6]">2581026</dd>
+              </div>
+              <div class="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition duration-200 ease-out hover:border-blue-200 hover:bg-blue-50/40 sm:col-span-2">
+                <dt class="text-xs font-bold tracking-wider text-slate-500 uppercase">Faculty</dt>
+                <dd class="mt-1 text-base font-semibold text-slate-900">Faculty of Information Technology (FTI) &mdash; Informatics Engineering, Universitas Advent Indonesia</dd>
+              </div>
+              <div class="rounded-2xl border border-slate-100 bg-slate-50 p-4 transition duration-200 ease-out hover:border-blue-200 hover:bg-blue-50/40 sm:col-span-2">
+                <dt class="text-xs font-bold tracking-wider text-slate-500 uppercase">Hobbies</dt>
+                <dd class="mt-2 flex flex-wrap gap-2">
+                  <span class="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 shadow-xs">Listening to Music</span>
+                  <span class="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 shadow-xs">Cooking</span>
+                  <span class="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-slate-700 shadow-xs">Playing Games</span>
+                </dd>
+              </div>
+            </dl>
+
+            <!-- SKILLS -->
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Skills</h3>
+              <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl border border-slate-200 p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[#1d6de6]">
+                  <div class="flex items-center justify-between text-sm font-semibold">
+                    <span>HTML5 &amp; Semantic Markup</span>
+                    <span class="text-[#1d6de6]">90%</span>
+                  </div>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full w-[90%] rounded-full bg-[#1d6de6]"></div>
+                  </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[#1d6de6]">
+                  <div class="flex items-center justify-between text-sm font-semibold">
+                    <span>CSS3 &amp; Tailwind CSS</span>
+                    <span class="text-[#1d6de6]">85%</span>
+                  </div>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full w-[85%] rounded-full bg-[#1d6de6]"></div>
+                  </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[#1d6de6]">
+                  <div class="flex items-center justify-between text-sm font-semibold">
+                    <span>JavaScript (DOM &amp; Fetch API)</span>
+                    <span class="text-[#1d6de6]">80%</span>
+                  </div>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full w-[80%] rounded-full bg-[#1d6de6]"></div>
+                  </div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-[#1d6de6]">
+                  <div class="flex items-center justify-between text-sm font-semibold">
+                    <span>Git, GitHub &amp; Vercel Deployment</span>
+                    <span class="text-[#1d6de6]">80%</span>
+                  </div>
+                  <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div class="h-full w-[80%] rounded-full bg-[#1d6de6]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL & REFLECTION -->
+    <section class="bg-white py-14 lg:py-20">
+      <div class="mx-auto max-w-7xl px-6 lg:px-12">
+        <div class="rounded-[2rem] bg-linear-to-br from-[#0b3f9e] to-[#1d6de6] p-8 text-white shadow-lg sm:p-12">
+          <span class="inline-block rounded-full bg-white/15 px-4 py-1 text-xs font-semibold tracking-widest uppercase">Testimonial Section</span>
+          <h2 class="mt-4 text-2xl font-bold sm:text-4xl">Honest Reflections from This Web Development Course</h2>
+          <p class="mt-3 max-w-3xl text-base leading-relaxed text-blue-100">Taking this course at FTI UNAI and building a multi-page website from scratch pushed me out of my comfort zone in the best way. Here is what stood out most to me:</p>
+          <div class="mt-8 grid gap-6 text-base leading-relaxed text-blue-50 lg:grid-cols-3">
+            <article class="rounded-2xl bg-white/10 p-6 backdrop-blur-xs transition duration-200 ease-out hover:bg-white/15">
+              <p class="text-xs font-bold tracking-wider text-[#f6c343] uppercase">01 &bull; What I Enjoyed</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Seeing Tailwind Click Together</h3>
+              <p class="mt-2 text-sm leading-relaxed text-blue-50/95">At first, recreating PT Astra International Tbk's homepage felt intimidating because it had so many distinct sections—from the hero countdown to the interactive stock chart. Once Tailwind CSS utilities like <code class="rounded bg-white/15 px-1.5 py-0.5 text-xs">flex</code>, <code class="rounded bg-white/15 px-1.5 py-0.5 text-xs">grid</code>, and breakpoints started clicking, I really enjoyed turning complex layouts into clean code—and adding my own music taste and campus photos to the Free Content moving album.</p>
+            </article>
+            <article class="rounded-2xl bg-white/10 p-6 backdrop-blur-xs transition duration-200 ease-out hover:bg-white/15">
+              <p class="text-xs font-bold tracking-wider text-[#f6c343] uppercase">02 &bull; What Challenged Me</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Consistency &amp; Mobile Details</h3>
+              <p class="mt-2 text-sm leading-relaxed text-blue-50/95">The toughest part was making five separate pages feel like one unified site. I had to fix small details I used to ignore: keeping the mobile logo readable while scrolling over white sections, avoiding horizontal overflow at 360px, writing strict JavaScript validation (like numeric 10-digit phone numbers), and handling Fetch API loading and error feedback for post #26.</p>
+            </article>
+            <article class="rounded-2xl bg-white/10 p-6 backdrop-blur-xs transition duration-200 ease-out hover:bg-white/15">
+              <p class="text-xs font-bold tracking-wider text-[#f6c343] uppercase">03 &bull; What Changed</p>
+              <h3 class="mt-2 text-lg font-bold text-white">Beyond Just Desktop Aesthetics</h3>
+              <p class="mt-2 text-sm leading-relaxed text-blue-50/95">Before this class, I thought web development was mostly about making a page look nice on a laptop screen. Testing each page live, structuring clean Git commits, and deploying to my own custom domain (<code class="rounded bg-white/15 px-1.5 py-0.5 text-xs">gabrielk.space</code>) showed me that good web development is really about attention to detail, accessibility, and real-world usability on every screen.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="relative overflow-hidden text-white">
+    <div class="footer-art absolute inset-x-0 top-0 h-[390px] md:h-full"></div>
+    <div class="relative mx-auto grid max-w-7xl px-6 pt-[370px] pb-12 md:min-h-[540px] md:grid-cols-2 md:items-center md:py-16 lg:px-12">
+      <div class="md:col-start-2">
+        <h2 class="text-4xl font-bold sm:text-5xl">Connect with Us</h2>
+        <p class="mt-4 text-lg text-white/95">Be part of our passionate community connected toward a sustainable future.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <div id="sosmed-links" class="flex flex-wrap gap-2.5"></div>
+          <a href="contact_us.html" class="rounded-full bg-white px-6 py-3 font-semibold text-slate-900 transition duration-200 ease-out hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50">Contact Us &rsaquo;</a>
+        </div>
+      </div>
+    </div>
+    <div class="relative border-t border-white/25 bg-[#0758bd]/45 px-6 py-6 text-sm lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
+          <nav aria-label="Footer Page Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-white/90">
+            <a href="index.html" class="transition hover:text-[#f6c343]">Home</a>
+            <a href="biodata.html" class="transition hover:text-[#f6c343]">About Me</a>
+            <a href="contact_us.html" class="transition hover:text-[#f6c343]">Contact Us</a>
+            <a href="posts.html" class="transition hover:text-[#f6c343]">Posts</a>
+            <a href="freepage.html" class="transition hover:text-[#f6c343]">Free Content</a>
+          </nav>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/15 px-4 py-1.5 font-semibold text-white transition hover:bg-white hover:text-[#0b3f9e]">FTI UNAI &nearr;</a>
+            <a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white/15 px-4 py-1.5 font-semibold text-white transition hover:bg-white hover:text-[#0b3f9e]">UNAI Website &nearr;</a>
+          </div>
+        </div>
+        <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+          <div class="flex items-center gap-4">
+            <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Astra" class="h-7" />
+            <span class="h-6 w-px bg-white/50"></span>
+            <img src="https://www.astra.co.id/_nuxt/satuindo-logo.jnaawwXK.png" alt="SATU Indonesia" class="h-7" />
+          </div>
+          <p class="text-center md:text-right">Copyright PT Astra International 2026. Final project recreation for FTI UNAI.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" class="pointer-events-none fixed right-5 bottom-5 z-30 grid size-12 translate-y-3 place-items-center rounded-full bg-[#1d6de6] text-white opacity-0 shadow-xl transition duration-200 ease-out hover:bg-[#1557c9]">&uarr;</button>
+
+  <script src="js/common.js"></script>
+</body>
+</html>
