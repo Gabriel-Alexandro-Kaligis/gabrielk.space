@@ -1,448 +1,451 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sejahtera Bersama Bangsa | PT Astra International Tbk</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style>
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-padding-top: 6rem; }
-    main section { max-width: 100%; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: .7s ease; }
-    .reveal.show { opacity: 1; transform: none; }
-    #kontak { background: #176fe0; }
-    .footer-art { background: url("images/BG-Footer.jpg") center top / 100% 100% no-repeat; }
-    @media (max-width: 767px) { .footer-art { background-size: auto 390px; background-position: 28% top; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-  </style>
-</head>
+  <!DOCTYPE html>
+  <html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sejahtera Bersama Bangsa | PT Astra International Tbk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      @keyframes marquee { to { transform: translateX(-50%); } }
+      html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-padding-top: 6rem; }
+      main section { max-width: 100%; }
+      .reveal { opacity: 0; transform: translateY(24px); transition: .7s ease; }
+      .reveal.show { opacity: 1; transform: none; }
+      #kontak { background: #176fe0; }
+      .footer-art { background: url("images/BG-Footer.jpg") center top / 100% 100% no-repeat; }
+      @media (max-width: 767px) { .footer-art { background-size: auto 390px; background-position: 28% top; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    </style>
+  </head>
 
-<body class="bg-white font-['Poppins',sans-serif] text-slate-800 antialiased">
+  <body class="bg-white font-['Poppins',sans-serif] text-slate-800 antialiased">
 
-  <!-- PRELOADER -->
-  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-8 bg-linear-to-br from-[#0b3f9e] to-[#1d6de6] transition-opacity duration-700">
-    <div class="flex items-center gap-5">
-      <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Logo Astra" class="h-12 animate-pulse sm:h-16" />
-      <span class="h-12 w-px bg-white/40"></span>
-      <img src="https://www.astra.co.id/_nuxt/satuindo-logo.jnaawwXK.png" alt="Logo SATU Indonesia" class="h-12 sm:h-14" />
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-8 bg-linear-to-br from-[#0b3f9e] to-[#1d6de6] transition-opacity duration-700">
+      <div class="flex items-center gap-5">
+        <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Logo Astra" class="h-12 animate-pulse sm:h-16" />
+        <span class="h-12 w-px bg-white/40"></span>
+        <img src="https://www.astra.co.id/_nuxt/satuindo-logo.jnaawwXK.png" alt="Logo SATU Indonesia" class="h-12 sm:h-14" />
+      </div>
+      <div class="h-1.5 w-64 overflow-hidden rounded-full bg-white/20">
+        <div id="loader-bar" class="h-full w-0 bg-white transition-all duration-300"></div>
+      </div>
+      <p class="text-xs font-semibold tracking-[0.3em] text-white uppercase">Memuat <span id="loader-num">0</span>%</p>
     </div>
-    <div class="h-1.5 w-64 overflow-hidden rounded-full bg-white/20">
-      <div id="loader-bar" class="h-full w-0 bg-white transition-all duration-300"></div>
-    </div>
-    <p class="text-xs font-semibold tracking-[0.3em] text-white uppercase">Memuat <span id="loader-num">0</span>%</p>
-  </div>
 
-  <!-- POP-UP -->
-  <div id="popup" role="dialog" aria-modal="true" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/55 p-4 opacity-0 transition-opacity duration-300">
-    <div class="max-h-[90svh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
-      <img src="images/popup-investor-day.jpg" alt="Astra Investor Day 2026" class="mx-auto max-h-[58svh] w-auto" />
-      <a href="https://www.astra.co.id/press-release/implementasi-strategi-astra-aspirasi-pertumbuhan-menuju-2030" target="_blank" rel="noopener" class="mt-5 block bg-[#0a72cc] py-3.5 text-center text-sm font-bold text-white hover:bg-[#085ea8]">Baca Selengkapnya</a>
-      <button onclick="toggleModal('popup', false)" class="mx-auto mt-3 block text-sm font-bold text-slate-900 hover:underline">Close</button>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header id="header" class="pointer-events-none fixed inset-x-0 top-0 z-40 transition">
-    <div id="progress" class="h-1 origin-left scale-x-0 bg-[#f6c343]"></div>
-    <div class="flex w-full max-w-full items-center justify-between p-3 md:items-start md:p-0">
-      <a href="#beranda" class="pointer-events-auto block p-1.5 md:rounded-br-[2.5rem] md:bg-white md:px-12 md:py-7 md:shadow-sm">
-        <img src="images/astra-logo-biru.svg" alt="Logo Astra" class="h-7 w-auto brightness-0 invert md:h-11 md:filter-none" />
-      </a>
-      <div class="pointer-events-auto flex items-center gap-2 md:mt-6 md:mr-20 md:gap-5">
-        <nav aria-label="Pilihan bahasa" class="flex rounded-full bg-white/95 p-1 text-xs font-semibold shadow-sm md:p-2 md:text-base">
-          <a href="https://www.astra.co.id/" class="grid size-8 place-items-center rounded-full bg-slate-200/70 md:size-12 md:bg-white">ID</a>
-          <a href="https://www.astra.co.id/en" class="grid size-8 place-items-center rounded-full hover:bg-slate-100 md:size-12">EN</a>
-        </nav>
-        <button id="btn-menu" onclick="toggleModal('menu', true)" aria-label="Buka menu" class="grid size-10 place-items-center rounded-full bg-white text-slate-900 shadow-sm hover:bg-slate-100 md:size-16">
-          <svg class="size-5 md:size-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
+    <!-- POP-UP -->
+    <div id="popup" role="dialog" aria-modal="true" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/55 p-4 opacity-0 transition-opacity duration-300">
+      <div class="max-h-[90svh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
+        <img src="images/popup-investor-day.jpg" alt="Astra Investor Day 2026" class="mx-auto max-h-[58svh] w-auto" />
+        <a href="https://www.astra.co.id/press-release/implementasi-strategi-astra-aspirasi-pertumbuhan-menuju-2030" target="_blank" rel="noopener" class="mt-5 block bg-[#0a72cc] py-3.5 text-center text-sm font-bold text-white hover:bg-[#085ea8]">Baca Selengkapnya</a>
+        <button onclick="toggleModal('popup', false)" class="mx-auto mt-3 block text-sm font-bold text-slate-900 hover:underline">Close</button>
       </div>
     </div>
 
-    <!-- MENU LAYAR PENUH -->
-    <nav id="menu" class="pointer-events-auto fixed inset-0 z-50 hidden overflow-y-auto bg-[#0b3f9e] p-6 text-white lg:px-12">
-      <div class="mx-auto flex min-h-full max-w-7xl flex-col">
-        <div class="flex items-center justify-between">
-          <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Logo Astra" class="h-10 lg:h-12" />
-          <button onclick="toggleModal('menu', false)" aria-label="Tutup menu" class="grid size-12 place-items-center rounded-full bg-white text-2xl font-bold text-[#0b3f9e]">&times;</button>
-        </div>
-        <ul id="nav-links" class="mt-12 grid gap-3 text-3xl font-bold sm:text-4xl lg:grid-cols-2 lg:text-5xl"></ul>
-        <div class="mt-auto pt-12 text-sm text-white/75">
-          <div class="mb-4 flex flex-wrap gap-6 text-base font-semibold text-white">
-            <a href="https://www.astra.co.id/contact-us" target="_blank" class="hover:underline">Hubungi Kami</a>
-            <a href="https://www.astra.co.id/pemberitahuan-privasi" target="_blank" class="hover:underline">Pemberitahuan Privasi</a>
-            <a href="https://www.astra.co.id/terms-of-services" target="_blank" class="hover:underline">Ketentuan Layanan</a>
-          </div>
-          Copyright PT Astra International 2026.
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section id="beranda" class="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#0b4fa6] text-white">
-      <img src="images/hero-astra-reference.jpg" alt="" fetchpriority="high" class="absolute inset-0 -z-20 size-full object-cover object-[72%_center] lg:object-[86%_100%]" />
-      <div class="absolute inset-0 -z-10 bg-linear-to-b from-[#042462]/40 via-[#042462]/30 to-[#042462]/80 lg:bg-linear-to-r lg:from-[#042462]/45 lg:via-transparent lg:to-transparent"></div>
-
-      <div class="mx-auto flex w-full max-w-[120rem] flex-1 flex-col justify-end gap-6 px-5 pt-28 pb-6 md:justify-between lg:px-24 lg:pt-40 lg:pb-14">
-        <div class="w-full max-w-2xl">
-          <img src="images/logo-70-tahun.svg" alt="Logo 70 Tahun Astra" class="mb-6 hidden w-28 md:block lg:w-32" />
-          <h1 class="text-3xl leading-tight font-bold break-words sm:text-5xl lg:text-6xl">Berkarya dan Tumbuh Bersama Indonesia</h1>
-          <p class="mt-4 max-w-lg text-base text-white/95 sm:text-xl">Menuju tujuh dekade, Astra terus menjadi bagian dari berbagai perjalanan yang membawa manfaat bagi Indonesia.</p>
-          <a href="https://www.youtube.com/watch?v=NPs1nW5JlsA" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-3 rounded-full bg-white py-2.5 pr-3 pl-5 font-semibold text-[#1d6de6] shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50">
-            Lihat Videonya
-            <span class="grid size-8 place-items-center rounded-full bg-[#1d6de6] text-white">▶</span>
-          </a>
-        </div>
-
-        <!-- HITUNG MUNDUR -->
-        <div role="timer" class="w-full self-stretch rounded-3xl border border-white/80 bg-white/65 px-3 py-4 text-center text-[#0b55c9] shadow-xl backdrop-blur-md sm:w-auto sm:self-start sm:px-10 sm:py-5">
-          <div class="grid grid-cols-4 gap-1 sm:gap-8">
-            <div><span id="cd-hari" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Hari</span></div>
-            <div><span id="cd-jam" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Jam</span></div>
-            <div><span id="cd-menit" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Menit</span></div>
-            <div><span id="cd-detik" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Detik</span></div>
-          </div>
-          <h2 id="judul-hitung" class="mt-2.5 text-base font-semibold sm:text-xl">Menuju 70 Tahun Astra</h2>
+    <!-- HEADER -->
+    <header id="header" class="pointer-events-none fixed inset-x-0 top-0 z-40 transition">
+      <div id="progress" class="h-1 origin-left scale-x-0 bg-[#f6c343]"></div>
+      <div class="flex w-full max-w-full items-center justify-between p-3 md:items-start md:p-0">
+        <a href="index.html" class="pointer-events-auto block rounded-full bg-white/95 px-3.5 py-2 shadow-sm md:rounded-none md:rounded-br-[2.5rem] md:bg-white md:px-7 md:py-5 lg:px-10 lg:py-6">
+          <img src="images/astra-logo-biru.svg" alt="Logo Astra" class="h-6 w-auto md:h-9 lg:h-11" />
+        </a>
+        <div class="pointer-events-auto flex items-center gap-2 md:mt-5 md:mr-5 lg:mt-6 lg:mr-14 lg:gap-3">
+          <nav id="desktop-nav" aria-label="Menu Utama" class="hidden items-center gap-0.5 rounded-full bg-white/95 p-1 text-xs font-semibold text-slate-700 shadow-sm md:flex lg:gap-1 lg:p-1.5 lg:text-sm"></nav>
+          <nav aria-label="Pilihan bahasa" class="flex rounded-full bg-white/95 p-1 text-xs font-semibold shadow-sm md:p-1.5 lg:text-sm">
+            <a href="https://www.astra.co.id/" target="_blank" rel="noopener" class="grid size-8 place-items-center rounded-full bg-slate-200/70 transition hover:bg-slate-200 md:size-9 md:bg-white lg:size-10">ID</a>
+            <a href="https://www.astra.co.id/en" target="_blank" rel="noopener" class="grid size-8 place-items-center rounded-full transition hover:bg-slate-100 md:size-9 lg:size-10">EN</a>
+          </nav>
+          <button id="btn-menu" onclick="toggleModal('menu', true)" aria-label="Buka menu" class="grid size-10 place-items-center rounded-full bg-white text-slate-900 shadow-sm transition duration-200 ease-out hover:scale-105 hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1d6de6]/30 active:scale-95 md:size-12 lg:size-14">
+            <svg class="size-5 md:size-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- TICKER SOSIAL MEDIA -->
-    <div class="w-full overflow-hidden bg-[#1d6de6] py-3.5 text-sm font-semibold whitespace-nowrap text-white">
-      <div id="ticker-track" class="flex w-max animate-[marquee_45s_linear_infinite] hover:[animation-play-state:paused]"></div>
-    </div>
-
-    <!-- SOROTAN HALF MARATHON -->
-    <section id="highlight" class="py-20 lg:py-28">
-      <div class="reveal mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.2fr_1fr] lg:px-12">
-        <div>
-          <h2 class="text-4xl font-bold text-[#1d6de6] sm:text-5xl">Astra Half Marathon 2026</h2>
-          <p class="mt-6 text-lg leading-relaxed text-slate-700 sm:text-xl">Acara lari tahunan yang kembali digelar pada 2026 dengan membawa semangat "Berkarya dan Tumbuh Bersama Indonesia" dalam perjalanan menuju 70 Tahun Astra.</p>
-          <a href="https://astrarunners.astra.co.id/" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#1d6de6] px-7 py-3.5 text-lg font-medium text-white hover:bg-[#1557c9]">Klik di sini &rarr;</a>
-        </div>
-        <div class="slider" data-auto="true">
-          <div class="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] bg-[#0b5cad]">
-            <img src="images/half-marathon.jpg" alt="Astra Half Marathon 2026" class="slide size-full object-cover" />
-            <img src="images/kompetisi-kreasi.jpg" alt="Kompetisi Kreasi Astra" class="slide hidden size-full object-contain" />
-          </div>
-          <div class="dots mt-5 flex justify-center gap-2"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEKILAS ASTRA -->
-    <section id="sekilas" class="bg-[#1d6de6] py-20 text-white lg:py-28">
-      <div class="reveal mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:px-12">
-        <div class="self-start lg:sticky lg:top-32">
-          <h2 class="text-4xl font-bold sm:text-5xl lg:text-6xl">Sekilas Astra</h2>
-          <p class="mt-6 text-lg leading-relaxed sm:text-xl">Sejahtera bersama Bangsa menjadi cita-cita Astra sejak didirikan di Jakarta pada 1957. Berlandaskan Semangat Astra Terpadu Untuk (SATU) Indonesia, Astra berperan aktif mewujudkan kesejahteraan masyarakat.</p>
-          <a href="https://www.astra.co.id/about-astra" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-lg font-medium text-slate-800 hover:bg-slate-100">Baca Sejarah Astra &rarr;</a>
-        </div>
-        <div id="sekilas-cards" class="grid gap-6"></div>
-      </div>
-    </section>
-
-    <!-- TRIPLE-P ROADMAP -->
-    <section id="triple-p" class="py-20 lg:py-28">
-      <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
-        <h2 class="max-w-5xl text-2xl leading-snug font-bold text-slate-900 sm:text-4xl">Astra mengimplementasikan Triple-P Roadmap strategy (Portfolio, People, dan Public Contribution) yang mengintegrasikan sustainability secara penuh.</h2>
-        <div id="triple-cards" class="mt-12 grid gap-8 md:grid-cols-3"></div>
-      </div>
-    </section>
-
-    <!-- PROGRAM & KEGIATAN -->
-    <section id="program" class="pb-20 lg:pb-28">
-      <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
-        <h2 class="text-4xl font-bold text-slate-900 sm:text-5xl">Program dan Kegiatan Astra</h2>
-        <div id="program-cards" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
-      </div>
-    </section>
-
-    <!-- BERITA & ARTIKEL -->
-    <section id="berita" class="pb-20 lg:pb-28">
-      <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
-        <div class="flex flex-wrap items-center justify-between gap-6">
-          <h2 class="text-4xl font-bold text-slate-900 sm:text-5xl">Berita terbaru dari Astra</h2>
-          <div class="flex rounded-full bg-slate-100 p-1.5">
-            <button type="button" data-tab="berita" class="tab-btn rounded-full bg-[#1d6de6] px-6 py-2.5 font-semibold text-white">Berita</button>
-            <button type="button" data-tab="artikel" class="tab-btn rounded-full px-6 py-2.5 font-semibold text-slate-800">Artikel</button>
-          </div>
-        </div>
-        <div id="news-grid" class="mt-12 grid gap-8 md:grid-cols-3"></div>
-        <div class="mt-12 text-center">
-          <a href="https://www.astra.co.id/press-release" target="_blank" rel="noopener" class="inline-flex items-center gap-3 rounded-full bg-[#1d6de6] px-8 py-3.5 text-lg font-medium text-white hover:bg-[#1557c9]">Kunjungi Siaran Pers &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- HARGA SAHAM -->
-    <section id="saham" class="bg-[#1d6de6] py-20 text-white lg:py-24">
-      <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
-        <h2 class="text-4xl font-bold sm:text-5xl">Pergerakan harga saham Astra</h2>
-        <div class="mt-8 flex flex-wrap items-end justify-between gap-6">
-          <div class="flex flex-wrap gap-4">
-            <label class="flex flex-col gap-2 text-sm font-semibold">Tanggal Mulai<input type="date" class="rounded-full bg-white px-5 py-2.5 text-slate-700" /></label>
-            <label class="flex flex-col gap-2 text-sm font-semibold">Tanggal Selesai<input type="date" class="rounded-full bg-slate-200 px-5 py-2.5 text-slate-700" /></label>
-          </div>
-          <div id="tab-saham" class="flex flex-wrap gap-5"></div>
-        </div>
-        <div class="mt-8 rounded-2xl bg-white p-5 text-slate-800 sm:p-8">
+      <!-- FULLSCREEN NAVIGATION DRAWER -->
+      <nav id="menu" aria-label="Menu Layar Penuh" class="pointer-events-auto fixed inset-0 z-50 hidden overflow-y-auto bg-[#0b3f9e] p-6 text-white opacity-0 transition-opacity duration-300 lg:px-12">
+        <div class="mx-auto flex min-h-full max-w-7xl flex-col">
           <div class="flex items-center justify-between">
-            <h3 id="judul-saham" class="text-lg font-bold">ASII Stock Price</h3>
-            <button id="reset-zoom" disabled class="rounded-full border border-[#1d6de6] px-4 py-1 text-sm font-semibold text-[#1d6de6] disabled:opacity-40">Reset Zoom</button>
+            <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Logo Astra" class="h-10 lg:h-12" />
+            <button onclick="toggleModal('menu', false)" aria-label="Tutup menu" class="grid size-12 place-items-center rounded-full bg-white text-2xl font-bold text-[#0b3f9e] transition hover:scale-105 active:scale-95">&times;</button>
           </div>
-          <svg id="grafik" viewBox="0 0 1000 400" class="mt-4 w-full cursor-crosshair select-none touch-pan-y"></svg>
-          <p class="mt-2 text-right text-xs text-slate-500">* data contoh. Seret pada grafik untuk zoom.</p>
+          <div class="mt-10 grid gap-10 lg:grid-cols-2">
+            <div>
+              <p class="mb-4 text-xs font-bold tracking-[0.2em] text-blue-200 uppercase">Halaman Proyek</p>
+              <ul id="drawer-pages" class="grid gap-2 text-2xl font-bold sm:text-3xl lg:text-4xl"></ul>
+            </div>
+            <div>
+              <p class="mb-4 text-xs font-bold tracking-[0.2em] text-blue-200 uppercase">Navigasi Beranda</p>
+              <ul id="nav-links" class="grid gap-2 text-xl font-semibold sm:text-2xl"></ul>
+            </div>
+          </div>
+          <div class="mt-auto pt-12 text-sm text-white/75">
+            <div class="mb-4 flex flex-wrap gap-6 text-base font-semibold text-white">
+              <a href="https://fti.unai.edu/" target="_blank" rel="noopener" class="underline-offset-4 hover:underline">FTI UNAI &nearr;</a>
+              <a href="https://unai.edu/" target="_blank" rel="noopener" class="underline-offset-4 hover:underline">UNAI Website &nearr;</a>
+              <a href="https://www.astra.co.id/contact-us" target="_blank" rel="noopener" class="underline-offset-4 hover:underline">Hubungi Astra</a>
+              <a href="https://www.astra.co.id/pemberitahuan-privasi" target="_blank" rel="noopener" class="underline-offset-4 hover:underline">Pemberitahuan Privasi</a>
+            </div>
+            Copyright PT Astra International 2026.
+          </div>
         </div>
-      </div>
-    </section>
+      </nav>
+    </header>
 
-    <!-- LAPORAN -->
-    <section id="laporan" class="grid md:grid-cols-2">
-      <div class="flex flex-col items-center gap-8 bg-[#1d6de6] px-6 py-16 text-white sm:flex-row lg:px-16">
-        <img src="images/laporan-tahunan-2025.jpg" alt="Laporan Tahunan 2025" class="w-44 shadow-xl lg:w-56" />
-        <div class="text-center sm:text-left">
-          <h3 class="text-3xl font-semibold">Laporan Tahunan 2025</h3>
-          <a href="https://www.astra.co.id/" target="_blank" class="mt-6 inline-block rounded-full bg-white px-7 py-3 font-medium text-slate-800 hover:bg-slate-100">Lihat di sini &rarr;</a>
-        </div>
-      </div>
-      <div class="flex flex-col items-center gap-8 bg-[#26509e] px-6 py-16 text-white sm:flex-row lg:px-16">
-        <img src="images/laporan-keberlanjutan-2025.jpg" alt="Laporan Keberlanjutan 2025" class="w-44 shadow-xl lg:w-56" />
-        <div class="text-center sm:text-left">
-          <h3 class="text-3xl font-semibold">Laporan Keberlanjutan 2025</h3>
-          <a href="https://www.astra.co.id/" target="_blank" class="mt-6 inline-block rounded-full bg-white px-7 py-3 font-medium text-slate-800 hover:bg-slate-100">Lihat di sini &rarr;</a>
-        </div>
-      </div>
-    </section>
+    <main>
+      <!-- HERO -->
+      <section id="beranda" class="relative isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#0b4fa6] text-white">
+        <img src="images/hero-astra-reference.jpg" alt="" fetchpriority="high" class="absolute inset-0 -z-20 size-full object-cover object-[72%_center] lg:object-[86%_100%]" />
+        <div class="absolute inset-0 -z-10 bg-linear-to-b from-[#042462]/40 via-[#042462]/30 to-[#042462]/80 lg:bg-linear-to-r lg:from-[#042462]/45 lg:via-transparent lg:to-transparent"></div>
 
-    <!-- BANNER SLIDER & TAUTAN CEPAT -->
-    <section class="py-20">
-      <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
-        <div class="slider" data-auto="true">
-          <div class="relative aspect-[16/8] overflow-hidden rounded-[2rem] bg-[#0b5cad] sm:aspect-[16/6]">
-            <a href="https://kompetisikreasi.astra.co.id/" target="_blank" class="slide size-full"><img src="images/banner-kompetisi-kreasi.png" alt="Kompetisi Kreasi" class="size-full object-contain" /></a>
-            <a href="https://astrarunners.astra.co.id/half-marathon" target="_blank" class="slide hidden size-full"><img src="images/half-marathon.jpg" alt="Half Marathon" class="size-full object-cover" /></a>
-            <a href="https://www.youtube.com/watch?v=NPs1nW5JlsA" target="_blank" class="slide hidden size-full items-center gap-6 bg-linear-to-br from-[#04245c] to-[#1d6de6] p-8 text-white lg:px-16">
-              <img src="images/logo-70-tahun.svg" alt="70 Tahun" class="h-24 sm:h-40" />
-              <p class="text-2xl font-bold sm:text-4xl">Berkarya dan Tumbuh Bersama Indonesia</p>
+        <div class="mx-auto flex w-full max-w-[120rem] flex-1 flex-col justify-end gap-6 px-5 pt-28 pb-6 md:justify-between lg:px-24 lg:pt-40 lg:pb-14">
+          <div class="w-full max-w-2xl">
+            <img src="images/logo-70-tahun.svg" alt="Logo 70 Tahun Astra" class="mb-6 hidden w-28 md:block lg:w-32" />
+            <h1 class="text-3xl leading-tight font-bold break-words sm:text-5xl lg:text-6xl">Berkarya dan Tumbuh Bersama Indonesia</h1>
+            <p class="mt-4 max-w-lg text-base text-white/95 sm:text-xl">Menuju tujuh dekade, Astra terus menjadi bagian dari berbagai perjalanan yang membawa manfaat bagi Indonesia.</p>
+            <a href="https://www.youtube.com/watch?v=NPs1nW5JlsA" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-3 rounded-full bg-white py-2.5 pr-3 pl-5 font-semibold text-[#1d6de6] shadow-lg transition duration-200 ease-out hover:-translate-y-0.5 hover:bg-blue-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:translate-y-0">
+              Lihat Videonya
+              <span class="grid size-8 place-items-center rounded-full bg-[#1d6de6] text-white">▶</span>
             </a>
           </div>
-          <div class="dots mt-4 flex justify-center gap-2"></div>
-        </div>
 
-        <div class="mt-14 grid gap-5 md:grid-cols-3">
-          <a href="https://career.astra.co.id/" target="_blank" class="flex h-36 items-center justify-between rounded-3xl bg-[#1d6de6] px-8 text-2xl font-bold text-white transition hover:-translate-y-1"><span>Astra Karier</span><img src="images/ikon-astra-karier.png" alt="" class="h-20 rounded-2xl bg-white p-2" /></a>
-          <a href="https://astramagz.astra.co.id/" target="_blank" class="flex h-36 items-center justify-between rounded-3xl bg-[#7b4a1f] px-8 text-2xl font-bold text-white transition hover:-translate-y-1"><span>Astramagz</span><img src="images/ikon-astramagz.png" alt="" class="h-20 rounded-2xl bg-white p-2" /></a>
-          <a href="https://virtualtour.astra.co.id/" target="_blank" class="relative flex h-36 items-center overflow-hidden rounded-3xl bg-[#f07d1c] px-8 text-2xl font-bold text-white transition hover:-translate-y-1"><img src="images/tur-virtual.png" alt="" class="absolute inset-0 size-full object-cover" /><span class="relative">Tur Virtual</span></a>
+          <!-- COUNTDOWN TIMER -->
+          <div role="timer" class="w-full self-stretch rounded-3xl border border-white/80 bg-white/65 px-3 py-4 text-center text-[#0b55c9] shadow-xl backdrop-blur-md sm:w-auto sm:self-start sm:px-10 sm:py-5">
+            <div class="grid grid-cols-4 gap-1 sm:gap-8">
+              <div><span id="cd-hari" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Hari</span></div>
+              <div><span id="cd-jam" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Jam</span></div>
+              <div><span id="cd-menit" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Menit</span></div>
+              <div><span id="cd-detik" class="block text-2xl font-semibold sm:text-5xl">--</span><span class="text-[10px] font-bold uppercase sm:text-xs">Detik</span></div>
+            </div>
+            <h2 id="judul-hitung" class="mt-2.5 text-base font-semibold sm:text-xl">Menuju 70 Tahun Astra</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOCIAL MEDIA TICKER -->
+      <div class="w-full overflow-hidden bg-[#1d6de6] py-3.5 text-sm font-semibold whitespace-nowrap text-white">
+        <div id="ticker-track" class="flex w-max animate-[marquee_45s_linear_infinite] hover:[animation-play-state:paused]"></div>
+      </div>
+
+      <!-- HALF MARATHON HIGHLIGHT -->
+      <section id="highlight" class="py-20 lg:py-28">
+        <div class="reveal mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1.2fr_1fr] lg:px-12">
+          <div>
+            <h2 class="text-4xl font-bold text-[#1d6de6] sm:text-5xl">Astra Half Marathon 2026</h2>
+            <p class="mt-6 text-lg leading-relaxed text-slate-700 sm:text-xl">Acara lari tahunan yang kembali digelar pada 2026 dengan membawa semangat "Berkarya dan Tumbuh Bersama Indonesia" dalam perjalanan menuju 70 Tahun Astra.</p>
+            <a href="https://astrarunners.astra.co.id/" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#1d6de6] px-7 py-3.5 text-lg font-medium text-white hover:bg-[#1557c9]">Klik di sini &rarr;</a>
+          </div>
+          <div class="slider" data-auto="true">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] bg-[#0b5cad]">
+              <img src="images/half-marathon.jpg" alt="Astra Half Marathon 2026" class="slide size-full object-cover" />
+              <img src="images/kompetisi-kreasi.jpg" alt="Kompetisi Kreasi Astra" class="slide hidden size-full object-contain" />
+            </div>
+            <div class="dots mt-5 flex justify-center gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASTRA AT A GLANCE -->
+      <section id="sekilas" class="bg-[#1d6de6] py-20 text-white lg:py-28">
+        <div class="reveal mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:px-12">
+          <div class="self-start lg:sticky lg:top-32">
+            <h2 class="text-4xl font-bold sm:text-5xl lg:text-6xl">Sekilas Astra</h2>
+            <p class="mt-6 text-lg leading-relaxed sm:text-xl">Sejahtera bersama Bangsa menjadi cita-cita Astra sejak didirikan di Jakarta pada 1957. Berlandaskan Semangat Astra Terpadu Untuk (SATU) Indonesia, Astra berperan aktif mewujudkan kesejahteraan masyarakat.</p>
+            <a href="https://www.astra.co.id/about-astra" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-lg font-medium text-slate-800 hover:bg-slate-100">Baca Sejarah Astra &rarr;</a>
+          </div>
+          <div id="sekilas-cards" class="grid gap-6"></div>
+        </div>
+      </section>
+
+      <!-- TRIPLE-P ROADMAP -->
+      <section id="triple-p" class="py-20 lg:py-28">
+        <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
+          <h2 class="max-w-5xl text-2xl leading-snug font-bold text-slate-900 sm:text-4xl">Astra mengimplementasikan Triple-P Roadmap strategy (Portfolio, People, dan Public Contribution) yang mengintegrasikan sustainability secara penuh.</h2>
+          <div id="triple-cards" class="mt-12 grid gap-8 md:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- PROGRAMS & ACTIVITIES -->
+      <section id="program" class="pb-20 lg:pb-28">
+        <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
+          <h2 class="text-4xl font-bold text-slate-900 sm:text-5xl">Program dan Kegiatan Astra</h2>
+          <div id="program-cards" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
+      </section>
+
+      <!-- NEWS & ARTICLES -->
+      <section id="berita" class="pb-20 lg:pb-28">
+        <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
+          <div class="flex flex-wrap items-center justify-between gap-6">
+            <h2 class="text-4xl font-bold text-slate-900 sm:text-5xl">Berita terbaru dari Astra</h2>
+            <div class="flex rounded-full bg-slate-100 p-1.5">
+              <button type="button" data-tab="berita" class="tab-btn rounded-full bg-[#1d6de6] px-6 py-2.5 font-semibold text-white">Berita</button>
+              <button type="button" data-tab="artikel" class="tab-btn rounded-full px-6 py-2.5 font-semibold text-slate-800">Artikel</button>
+            </div>
+          </div>
+          <div id="news-grid" class="mt-12 grid gap-8 md:grid-cols-3"></div>
+          <div class="mt-12 text-center">
+            <a href="https://www.astra.co.id/press-release" target="_blank" rel="noopener" class="inline-flex items-center gap-3 rounded-full bg-[#1d6de6] px-8 py-3.5 text-lg font-medium text-white hover:bg-[#1557c9]">Kunjungi Siaran Pers &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- STOCK PRICE CHART -->
+      <section id="saham" class="bg-[#1d6de6] py-20 text-white lg:py-24">
+        <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
+          <h2 class="text-4xl font-bold sm:text-5xl">Pergerakan harga saham Astra</h2>
+          <div class="mt-8 flex flex-wrap items-end justify-between gap-6">
+            <div class="flex flex-wrap gap-4">
+              <label class="flex flex-col gap-2 text-sm font-semibold">Tanggal Mulai<input type="date" class="rounded-full bg-white px-5 py-2.5 text-slate-700" /></label>
+              <label class="flex flex-col gap-2 text-sm font-semibold">Tanggal Selesai<input type="date" class="rounded-full bg-slate-200 px-5 py-2.5 text-slate-700" /></label>
+            </div>
+            <div id="tab-saham" class="flex flex-wrap gap-5"></div>
+          </div>
+          <div class="mt-8 rounded-2xl bg-white p-5 text-slate-800 sm:p-8">
+            <div class="flex items-center justify-between">
+              <h3 id="judul-saham" class="text-lg font-bold">ASII Stock Price</h3>
+              <button id="reset-zoom" disabled class="rounded-full border border-[#1d6de6] px-4 py-1 text-sm font-semibold text-[#1d6de6] disabled:opacity-40">Reset Zoom</button>
+            </div>
+            <svg id="grafik" viewBox="0 0 1000 400" class="mt-4 w-full cursor-crosshair select-none touch-pan-y"></svg>
+            <p class="mt-2 text-right text-xs text-slate-500">* data contoh. Seret pada grafik untuk zoom.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANNUAL & SUSTAINABILITY REPORTS -->
+      <section id="laporan" class="grid md:grid-cols-2">
+        <div class="flex flex-col items-center gap-8 bg-[#1d6de6] px-6 py-16 text-white sm:flex-row lg:px-16">
+          <img src="images/laporan-tahunan-2025.jpg" alt="Laporan Tahunan 2025" class="w-44 shadow-xl lg:w-56" />
+          <div class="text-center sm:text-left">
+            <h3 class="text-3xl font-semibold">Laporan Tahunan 2025</h3>
+            <a href="https://www.astra.co.id/" target="_blank" class="mt-6 inline-block rounded-full bg-white px-7 py-3 font-medium text-slate-800 hover:bg-slate-100">Lihat di sini &rarr;</a>
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-8 bg-[#26509e] px-6 py-16 text-white sm:flex-row lg:px-16">
+          <img src="images/laporan-keberlanjutan-2025.jpg" alt="Laporan Keberlanjutan 2025" class="w-44 shadow-xl lg:w-56" />
+          <div class="text-center sm:text-left">
+            <h3 class="text-3xl font-semibold">Laporan Keberlanjutan 2025</h3>
+            <a href="https://www.astra.co.id/" target="_blank" class="mt-6 inline-block rounded-full bg-white px-7 py-3 font-medium text-slate-800 hover:bg-slate-100">Lihat di sini &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER SLIDER & QUICK LINKS -->
+      <section class="py-20">
+        <div class="reveal mx-auto max-w-7xl px-6 lg:px-12">
+          <div class="slider" data-auto="true">
+            <div class="relative aspect-[16/8] overflow-hidden rounded-[2rem] bg-[#0b5cad] sm:aspect-[16/6]">
+              <a href="https://kompetisikreasi.astra.co.id/" target="_blank" class="slide size-full"><img src="images/banner-kompetisi-kreasi.png" alt="Kompetisi Kreasi" class="size-full object-contain" /></a>
+              <a href="https://astrarunners.astra.co.id/half-marathon" target="_blank" class="slide hidden size-full"><img src="images/half-marathon.jpg" alt="Half Marathon" class="size-full object-cover" /></a>
+              <a href="https://www.youtube.com/watch?v=NPs1nW5JlsA" target="_blank" class="slide hidden size-full items-center gap-6 bg-linear-to-br from-[#04245c] to-[#1d6de6] p-8 text-white lg:px-16">
+                <img src="images/logo-70-tahun.svg" alt="70 Tahun" class="h-24 sm:h-40" />
+                <p class="text-2xl font-bold sm:text-4xl">Berkarya dan Tumbuh Bersama Indonesia</p>
+              </a>
+            </div>
+            <div class="dots mt-4 flex justify-center gap-2"></div>
+          </div>
+
+          <div class="mt-14 grid gap-5 md:grid-cols-3">
+            <a href="https://career.astra.co.id/" target="_blank" class="flex h-36 items-center justify-between rounded-3xl bg-[#1d6de6] px-8 text-2xl font-bold text-white transition hover:-translate-y-1"><span>Astra Karier</span><img src="images/ikon-astra-karier.png" alt="" class="h-20 rounded-2xl bg-white p-2" /></a>
+            <a href="https://astramagz.astra.co.id/" target="_blank" class="flex h-36 items-center justify-between rounded-3xl bg-[#7b4a1f] px-8 text-2xl font-bold text-white transition hover:-translate-y-1"><span>Astramagz</span><img src="images/ikon-astramagz.png" alt="" class="h-20 rounded-2xl bg-white p-2" /></a>
+            <a href="https://virtualtour.astra.co.id/" target="_blank" class="relative flex h-36 items-center overflow-hidden rounded-3xl bg-[#f07d1c] px-8 text-2xl font-bold text-white transition hover:-translate-y-1"><img src="images/tur-virtual.png" alt="" class="absolute inset-0 size-full object-cover" /><span class="relative">Tur Virtual</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="kontak" class="relative overflow-hidden text-white">
+      <div class="footer-art absolute inset-x-0 top-0 h-[390px] md:h-full"></div>
+      <div class="relative mx-auto grid max-w-7xl px-6 pt-[370px] pb-12 md:min-h-[540px] md:grid-cols-2 md:items-center md:py-16 lg:px-12">
+        <div class="md:col-start-2">
+          <h2 class="text-4xl font-bold sm:text-5xl">Terhubung dengan Kami</h2>
+          <p class="mt-4 text-lg text-white/95">Jadilah bagian dari komunitas kami yang bersemangat dan saling terhubung dalam visi masa depan yang berkelanjutan.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <div id="sosmed-links" class="flex flex-wrap gap-2.5"></div>
+            <a href="contact_us.html" class="rounded-full bg-white px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100">Kontak Kami &rsaquo;</a>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer id="kontak" class="relative overflow-hidden text-white">
-    <div class="footer-art absolute inset-x-0 top-0 h-[390px] md:h-full"></div>
-    <div class="relative mx-auto grid max-w-7xl px-6 pt-[370px] pb-12 md:min-h-[540px] md:grid-cols-2 md:items-center md:py-16 lg:px-12">
-      <div class="md:col-start-2">
-        <h2 class="text-4xl font-bold sm:text-5xl">Terhubung dengan Kami</h2>
-        <p class="mt-4 text-lg text-white/95">Jadilah bagian dari komunitas kami yang bersemangat dan saling terhubung dalam visi masa depan yang berkelanjutan.</p>
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <div id="sosmed-links" class="flex flex-wrap gap-2.5"></div>
-          <a href="https://www.astra.co.id/contact-us" target="_blank" class="rounded-full bg-white px-6 py-3 font-semibold text-slate-900 hover:bg-slate-100">Kontak Kami &rsaquo;</a>
+      <div class="relative border-t border-white/25 bg-[#0758bd]/45 px-6 py-6 text-sm lg:px-12">
+        <div class="mx-auto flex max-w-7xl flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
+            <nav aria-label="Navigasi Halaman Footer" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-white/90">
+              <a href="index.html" class="transition hover:text-[#f6c343]">Home</a>
+              <a href="biodata.html" class="transition hover:text-[#f6c343]">About Me</a>
+              <a href="contact_us.html" class="transition hover:text-[#f6c343]">Contact Us</a>
+              <a href="posts.html" class="transition hover:text-[#f6c343]">Posts</a>
+              <a href="freepage.html" class="transition hover:text-[#f6c343]">Free Content</a>
+            </nav>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://fti.unai.edu/" target="_blank" rel="noopener" class="rounded-full bg-white/15 px-4 py-1.5 font-semibold text-white transition hover:bg-white hover:text-[#0b3f9e]">FTI UNAI &nearr;</a>
+              <a href="https://unai.edu/" target="_blank" rel="noopener" class="rounded-full bg-white/15 px-4 py-1.5 font-semibold text-white transition hover:bg-white hover:text-[#0b3f9e]">UNAI Website &nearr;</a>
+            </div>
+          </div>
+          <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <div class="flex items-center gap-4">
+              <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Astra" class="h-7" />
+              <span class="h-6 w-px bg-white/50"></span>
+              <img src="https://www.astra.co.id/_nuxt/satuindo-logo.jnaawwXK.png" alt="SATU Indonesia" class="h-7" />
+            </div>
+            <p class="text-center md:text-right">Copyright PT Astra International 2026. Halaman recreate untuk tugas akhir FTI UNAI.</p>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="relative border-t border-white/25 bg-[#0758bd]/30 px-6 py-6 text-sm lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
-        <div class="flex items-center gap-4">
-          <img src="https://www.astra.co.id/_nuxt/astra-logo-white-new.CVpy0axw.png" alt="Astra" class="h-7" />
-          <span class="h-6 w-px bg-white/50"></span>
-          <img src="https://www.astra.co.id/_nuxt/satuindo-logo.jnaawwXK.png" alt="SATU Indonesia" class="h-7" />
-        </div>
-        <p>Copyright PT Astra International 2026. Halaman recreate untuk tugas kuliah.</p>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas" class="pointer-events-none fixed right-5 bottom-5 z-30 grid size-12 translate-y-3 place-items-center rounded-full bg-[#1d6de6] text-white opacity-0 shadow-xl transition">&uarr;</button>
+    <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas" class="pointer-events-none fixed right-5 bottom-5 z-30 grid size-12 translate-y-3 place-items-center rounded-full bg-[#1d6de6] text-white opacity-0 shadow-xl transition hover:bg-[#1557c9]">&uarr;</button>
 
-  <script>
-    // 1. DATA & RENDER OTOMATIS
-    const menus = [["#sekilas","Sekilas Astra"],["#triple-p","Triple-P Roadmap"],["#program","Program & Kegiatan"],["#berita","Berita"],["#saham","Harga Saham"],["#laporan","Laporan"],["#kontak","Kontak"]];
-    document.getElementById("nav-links").innerHTML = menus.map(([href, label]) => `<li><a href="${href}" onclick="toggleModal('menu',false)" class="block py-2 hover:translate-x-2 hover:text-white/70 transition">${label}</a></li>`).join("");
+    <script src="js/common.js"></script>
+    <script>
+      // 1. DATA & DYNAMIC RENDERING
+      const sosmedText = ["FACEBOOK : Semangat Astra Terpadu", "X : @SATU_Indonesia", "INSTAGRAM : @SATU_Indonesia", "LINKEDIN : PT Astra International Tbk", "TIKTOK : @satu_indonesia"];
+      const tickerHTML = sosmedText.map(t => `<span class="px-4">${t}</span><span class="opacity-50">-</span>`).join("");
+      document.getElementById("ticker-track").innerHTML = tickerHTML.repeat(4);
 
-    const sosmedText = ["FACEBOOK : Semangat Astra Terpadu", "X : @SATU_Indonesia", "INSTAGRAM : @SATU_Indonesia", "LINKEDIN : PT Astra International Tbk", "TIKTOK : @satu_indonesia"];
-    const tickerHTML = sosmedText.map(t => `<span class="px-4">${t}</span><span class="opacity-50">-</span>`).join("");
-    document.getElementById("ticker-track").innerHTML = tickerHTML.repeat(4);
+      const sekilas = [
+        ["Menuju 70 Tahun bersama Indonesia", '"Sejahtera bersama Bangsa" menjadi cita-cita Astra sejak didirikan di Jakarta pada 1957.'],
+        ["195.752 Insan Astra.", "Budaya inovasi di Astra terus didorong melalui kompetisi inovasi tahunan bernama InnovAstra."],
+        ["324 Anak Perusahaan & Entitas Asosiasi.", "Tersebar melalui tujuh lini bisnis utama di seluruh Indonesia."],
+        ["3,01 Juta Penerima Manfaat.", "Melalui program unggulan SATU Indonesia Awards, Desa Sejahtera Astra, dan sembilan Yayasan Astra."]
+      ];
+      document.getElementById("sekilas-cards").innerHTML = sekilas.map(([h, p]) => `<article class="rounded-3xl bg-white p-7 text-slate-800 shadow-sm sm:p-8"><h3 class="text-2xl font-bold break-words text-[#1d6de6] lg:text-4xl">${h}</h3><p class="mt-3 text-slate-600">${p}</p></article>`).join("");
 
-    const sekilas = [
-      ["Menuju 70 Tahun bersama Indonesia", '"Sejahtera bersama Bangsa" menjadi cita-cita Astra sejak didirikan di Jakarta pada 1957.'],
-      ["195.752 Insan Astra.", "Budaya inovasi di Astra terus didorong melalui kompetisi inovasi tahunan bernama InnovAstra."],
-      ["324 Anak Perusahaan & Entitas Asosiasi.", "Tersebar melalui tujuh lini bisnis utama di seluruh Indonesia."],
-      ["3,01 Juta Penerima Manfaat.", "Melalui program unggulan SATU Indonesia Awards, Desa Sejahtera Astra, dan sembilan Yayasan Astra."]
-    ];
-    document.getElementById("sekilas-cards").innerHTML = sekilas.map(([h, p]) => `<article class="rounded-3xl bg-white p-7 text-slate-800 shadow-sm sm:p-8"><h3 class="text-2xl font-bold break-words text-[#1d6de6] lg:text-4xl">${h}</h3><p class="mt-3 text-slate-600">${p}</p></article>`).join("");
+      const tripleP = [
+        ["Portfolio", "#1d6de6", "images/ikon-portfolio.png", "https://www.astra.co.id/", "Astra bertransisi menuju perusahaan yang lebih sustainable dan resilient untuk bumi dan masyarakat."],
+        ["People", "#f26a0f", "images/ikon-people.png", "https://career.astra.co.id/", "Astra berkomitmen mewujudkan lingkungan kerja yang beragam, inklusif, serta mempertahankan talenta terbaik."],
+        ["Public Contributions", "#3cb43c", "images/ikon-public-contribution.png", "https://www.astra.co.id/social-contribution/desa-sejahtera-astra-dan-kampung-berseri-astra", "Astra memberdayakan dan mendukung masyarakat demi masa depan yang lebih baik untuk semua."]
+      ];
+      document.getElementById("triple-cards").innerHTML = tripleP.map(([title, bg, img, url, desc]) => `
+        <article style="background:${bg}" class="flex flex-col rounded-[2.5rem] p-8 text-white lg:p-10">
+          <div class="flex items-center gap-4"><img src="${img}" alt="" class="size-16 rounded-2xl bg-white p-1" /><h3 class="text-2xl font-bold">${title}</h3></div>
+          <p class="mt-6 flex-1 text-lg">${desc}</p>
+          <a href="${url}" target="_blank" class="mt-8 block rounded-full bg-white py-3 text-center font-semibold text-slate-800 hover:bg-slate-100">Lihat Selengkapnya &rarr;</a>
+        </article>`).join("");
 
-    const tripleP = [
-      ["Portfolio", "#1d6de6", "images/ikon-portfolio.png", "https://www.astra.co.id/", "Astra bertransisi menuju perusahaan yang lebih sustainable dan resilient untuk bumi dan masyarakat."],
-      ["People", "#f26a0f", "images/ikon-people.png", "https://career.astra.co.id/", "Astra berkomitmen mewujudkan lingkungan kerja yang beragam, inklusif, serta mempertahankan talenta terbaik."],
-      ["Public Contributions", "#3cb43c", "images/ikon-public-contribution.png", "https://www.astra.co.id/social-contribution/desa-sejahtera-astra-dan-kampung-berseri-astra", "Astra memberdayakan dan mendukung masyarakat demi masa depan yang lebih baik untuk semua."]
-    ];
-    document.getElementById("triple-cards").innerHTML = tripleP.map(([title, bg, img, url, desc]) => `
-      <article style="background:${bg}" class="flex flex-col rounded-[2.5rem] p-8 text-white lg:p-10">
-        <div class="flex items-center gap-4"><img src="${img}" alt="" class="size-16 rounded-2xl bg-white p-1" /><h3 class="text-2xl font-bold">${title}</h3></div>
-        <p class="mt-6 flex-1 text-lg">${desc}</p>
-        <a href="${url}" target="_blank" class="mt-8 block rounded-full bg-white py-3 text-center font-semibold text-slate-800 hover:bg-slate-100">Lihat Selengkapnya &rarr;</a>
-      </article>`).join("");
-
-    const programs = [
-      ["Desa Sejahtera Astra", "images/program-desa-sejahtera.jpg", "https://www.astra.co.id/social-contribution/desa-sejahtera-astra-dan-kampung-berseri-astra", "Program pengembangan & penguatan desa dalam bidang kesehatan, pendidikan, lingkungan, dan kewirausahaan."],
-      ["SATU Indonesia Awards", "images/program-satu-awards.jpg", "https://www.astra.co.id/satu-indonesia-awards", "Apresiasi untuk inovator muda dan local champion dalam mendukung Desa Sejahtera Astra."],
-      ["Astra Half Marathon 2026", "images/program-half-marathon.jpg", "https://astrarunners.astra.co.id/half-marathon", "Acara lari tahunan menuju 70 Tahun Astra dengan semangat Berkarya dan Tumbuh Bersama Indonesia."],
-      ["Kompetisi Kreasi Astra", "images/kompetisi-kreasi.jpg", "https://kompetisikreasi.astra.co.id/", "Wadah bagi kreator & jurnalis untuk menuangkan ide, kreativitas, dan perspektif melalui beragam karya."]
-    ];
-    document.getElementById("program-cards").innerHTML = programs.map(([title, img, url, desc]) => `
-      <article class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
-        <img src="${img}" alt="${title}" class="h-40 w-full object-cover bg-blue-50" />
-        <div class="flex flex-1 flex-col p-6">
-          <h3 class="text-xl font-bold">${title}</h3>
-          <p class="mt-3 flex-1 text-sm text-slate-600">${desc}</p>
-          <a href="${url}" target="_blank" class="mt-6 block rounded-full bg-[#1d6de6] py-3 text-center font-medium text-white hover:bg-[#1557c9]">Kunjungi &rarr;</a>
-        </div>
-      </article>`).join("");
-
-    const newsData = {
-      berita: [
-        ["Jelang HUT Ke-70, Astra Semarakkan Semangat Hidup Sehat Melalui Astra Half Marathon 2026", "Nov 29, 2026", "images/half-marathon.jpg", "https://www.astra.co.id/press-release"],
-        ["Kolaborasi Nurani Astra dan PMI Hadirkan Akses Kesehatan, Air Bersih, dan Pendidikan", "Nov 23, 2026", "images/berita-pmi.jpg", "https://www.astra.co.id/press-release"],
-        ["Kompetisi Kreasi Astra Resmi Digelar, Ajak Masyarakat Berbagi Semangat Berkarya", "Nov 18, 2026", "images/popup-kompetisi-kreasi.jpg", "https://www.astra.co.id/press-release"]
-      ],
-      artikel: [
-        ["Begini Cara Desa Sejahtera Astra Sasak Ende Gerakkan Ekonomi Warga", "Nov 9, 2026", "https://r2.astra.co.id/press-releases/images/01M6ZWM3M96XCMYNRX9D6BGR28.jpeg", "https://www.astra.co.id/press-release"],
-        ["Laporan Keuangan Kuartal III Tahun 2026 PT Astra International Tbk", "Okt 28, 2026", "images/artikel-kuartal-3.svg", "https://www.astra.co.id/press-release"],
-        ["Laporan Keuangan Kuartal I Tahun 2026 PT Astra International Tbk", "Apr 29, 2026", "images/artikel-kuartal-1.svg", "https://www.astra.co.id/press-release"]
-      ]
-    };
-    function renderNews(type) {
-      document.getElementById("news-grid").innerHTML = newsData[type].map(([title, date, img, url]) => `
+      const programs = [
+        ["Desa Sejahtera Astra", "images/program-desa-sejahtera.jpg", "https://www.astra.co.id/social-contribution/desa-sejahtera-astra-dan-kampung-berseri-astra", "Program pengembangan & penguatan desa dalam bidang kesehatan, pendidikan, lingkungan, dan kewirausahaan."],
+        ["SATU Indonesia Awards", "images/program-satu-awards.jpg", "https://www.astra.co.id/satu-indonesia-awards", "Apresiasi untuk inovator muda dan local champion dalam mendukung Desa Sejahtera Astra."],
+        ["Astra Half Marathon 2026", "images/program-half-marathon.jpg", "https://astrarunners.astra.co.id/half-marathon", "Acara lari tahunan menuju 70 Tahun Astra dengan semangat Berkarya dan Tumbuh Bersama Indonesia."],
+        ["Kompetisi Kreasi Astra", "images/kompetisi-kreasi.jpg", "https://kompetisikreasi.astra.co.id/", "Wadah bagi kreator & jurnalis untuk menuangkan ide, kreativitas, dan perspektif melalui beragam karya."]
+      ];
+      document.getElementById("program-cards").innerHTML = programs.map(([title, img, url, desc]) => `
         <article class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
-          <img src="${img}" alt="" class="h-48 w-full object-cover bg-slate-100" />
+          <img src="${img}" alt="${title}" class="h-40 w-full object-cover bg-blue-50" />
           <div class="flex flex-1 flex-col p-6">
-            <h3 class="text-lg font-bold">${title}</h3>
-            <time class="mt-2 flex-1 text-sm text-slate-500">${date}</time>
-            <a href="${url}" target="_blank" class="mt-6 block rounded-full bg-[#1d6de6] py-3 text-center font-medium text-white hover:bg-[#1557c9]">Baca Selengkapnya &rarr;</a>
+            <h3 class="text-xl font-bold">${title}</h3>
+            <p class="mt-3 flex-1 text-sm text-slate-600">${desc}</p>
+            <a href="${url}" target="_blank" class="mt-6 block rounded-full bg-[#1d6de6] py-3 text-center font-medium text-white hover:bg-[#1557c9]">Kunjungi &rarr;</a>
           </div>
         </article>`).join("");
-    }
-    renderNews("berita");
-    document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.className = "tab-btn rounded-full px-6 py-2.5 font-semibold " + (b === btn ? "bg-[#1d6de6] text-white" : "text-slate-800"));
-      renderNews(btn.dataset.tab);
-    });
 
-    const sosmedIcons = [["IG","https://instagram.com/SATU_indonesia/"],["TT","https://tiktok.com/@satu_indonesia"],["X","https://twitter.com/satu_indonesia"],["FB","https://facebook.com/semangatastraterpadu/"],["IN","https://linkedin.com/company/pt.-astra-international"],["YT","https://youtube.com/@SATUIndonesiaAwards"]];
-    document.getElementById("sosmed-links").innerHTML = sosmedIcons.map(([label, url]) => `<a href="${url}" target="_blank" class="grid size-11 place-items-center rounded-full bg-white text-xs font-bold text-[#176fe0] transition hover:scale-110">${label}</a>`).join("");
-
-    // 2. MODAL, PRELOADER & COUNTDOWN
-    function toggleModal(id, show) {
-      const el = document.getElementById(id);
-      el.classList.toggle("hidden", !show);
-      el.classList.toggle("flex", show);
-      if (show) requestAnimationFrame(() => el.classList.remove("opacity-0"));
-      else el.classList.add("opacity-0");
-      document.body.classList.toggle("overflow-hidden", show);
-    }
-    document.addEventListener("keydown", e => e.key === "Escape" && (toggleModal("menu", false), toggleModal("popup", false)));
-
-    let pct = 0;
-    const loadInt = setInterval(() => {
-      pct = Math.min(100, pct + 20);
-      document.getElementById("loader-bar").style.width = pct + "%";
-      document.getElementById("loader-num").textContent = pct;
-      if (pct === 100) {
-        clearInterval(loadInt);
-        setTimeout(() => {
-          document.getElementById("preloader").classList.add("opacity-0", "pointer-events-none");
-          setTimeout(() => { document.getElementById("preloader").remove(); toggleModal("popup", true); }, 600);
-        }, 300);
-      }
-    }, 150);
-
-    const target = new Date("2027-02-20T00:00:00+07:00").getTime();
-    setInterval(() => {
-      const s = Math.max(0, target - Date.now());
-      ["hari","jam","menit","detik"].forEach((k, i) => {
-        const val = [Math.floor(s/864e5), Math.floor(s/36e5)%24, Math.floor(s/6e4)%60, Math.floor(s/1e3)%60][i];
-        document.getElementById("cd-" + k).textContent = String(val).padStart(2, "0");
-      });
-    }, 1000);
-
-    // 3. SLIDER (DOTS + SWIPE)
-    document.querySelectorAll(".slider").forEach(slider => {
-      const slides = slider.querySelectorAll(".slide"), dotsBox = slider.querySelector(".dots");
-      let idx = 0, startX = 0;
-      dotsBox.innerHTML = [...slides].map((_, i) => `<button aria-label="Slide ${i+1}" class="h-2.5 rounded-full transition-all ${i===0?'w-8 bg-[#1d6de6]':'w-2.5 bg-slate-300'}"></button>`).join("");
-      const dots = dotsBox.querySelectorAll("button");
-      const show = n => {
-        idx = (n + slides.length) % slides.length;
-        slides.forEach((s, i) => { s.classList.toggle("hidden", i !== idx); s.classList.toggle("flex", i === idx); });
-        dots.forEach((d, i) => d.className = `h-2.5 rounded-full transition-all ${i===idx?'w-8 bg-[#1d6de6]':'w-2.5 bg-slate-300'}`);
+      const newsData = {
+        berita: [
+          ["Jelang HUT Ke-70, Astra Semarakkan Semangat Hidup Sehat Melalui Astra Half Marathon 2026", "Nov 29, 2026", "images/half-marathon.jpg", "https://www.astra.co.id/press-release"],
+          ["Kolaborasi Nurani Astra dan PMI Hadirkan Akses Kesehatan, Air Bersih, dan Pendidikan", "Nov 23, 2026", "images/berita-pmi.jpg", "https://www.astra.co.id/press-release"],
+          ["Kompetisi Kreasi Astra Resmi Digelar, Ajak Masyarakat Berbagi Semangat Berkarya", "Nov 18, 2026", "images/popup-kompetisi-kreasi.jpg", "https://www.astra.co.id/press-release"]
+        ],
+        artikel: [
+          ["Begini Cara Desa Sejahtera Astra Sasak Ende Gerakkan Ekonomi Warga", "Nov 9, 2026", "https://r2.astra.co.id/press-releases/images/01M6ZWM3M96XCMYNRX9D6BGR28.jpeg", "https://www.astra.co.id/press-release"],
+          ["Laporan Keuangan Kuartal III Tahun 2026 PT Astra International Tbk", "Okt 28, 2026", "images/artikel-kuartal-3.svg", "https://www.astra.co.id/press-release"],
+          ["Laporan Keuangan Kuartal I Tahun 2026 PT Astra International Tbk", "Apr 29, 2026", "images/artikel-kuartal-1.svg", "https://www.astra.co.id/press-release"]
+        ]
       };
-      dots.forEach((d, i) => d.onclick = () => show(i));
-      slider.addEventListener("touchstart", e => startX = e.touches[0].clientX, {passive:true});
-      slider.addEventListener("touchend", e => Math.abs(e.changedTouches[0].clientX - startX) > 40 && show(idx + (e.changedTouches[0].clientX < startX ? 1 : -1)));
-      setInterval(() => show(idx + 1), 5000);
-    });
+      function renderNews(type) {
+        document.getElementById("news-grid").innerHTML = newsData[type].map(([title, date, img, url]) => `
+          <article class="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white">
+            <img src="${img}" alt="" class="h-48 w-full object-cover bg-slate-100" />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-lg font-bold">${title}</h3>
+              <time class="mt-2 flex-1 text-sm text-slate-500">${date}</time>
+              <a href="${url}" target="_blank" class="mt-6 block rounded-full bg-[#1d6de6] py-3 text-center font-medium text-white hover:bg-[#1557c9]">Baca Selengkapnya &rarr;</a>
+            </div>
+          </article>`).join("");
+      }
+      renderNews("berita");
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.className = "tab-btn rounded-full px-6 py-2.5 font-semibold " + (b === btn ? "bg-[#1d6de6] text-white" : "text-slate-800"));
+        renderNews(btn.dataset.tab);
+      });
 
-    // 4. GRAFIK SAHAM INTERAKTIF + ZOOM
-    const sahamList = [{k:"ASII",d:5450},{k:"UNTR",d:26000},{k:"AALI",d:6200},{k:"AUTO",d:2400},{k:"ASGR",d:1100},{k:"ACST",d:300}];
-    let aktif = 0, zoom = null, dragStart = null;
-    const svg = document.getElementById("grafik"), resetBtn = document.getElementById("reset-zoom");
-    document.getElementById("tab-saham").innerHTML = sahamList.map((s, i) => `<button class="font-bold text-lg ${i===0?'text-white':'text-white/55'}" onclick="zoom=null;drawChart(${i})">${s.k}</button>`).join("");
+      // 2. PRELOADER & COUNTDOWN
+      let pct = 0;
+      const loadInt = setInterval(() => {
+        pct = Math.min(100, pct + 20);
+        document.getElementById("loader-bar").style.width = pct + "%";
+        document.getElementById("loader-num").textContent = pct;
+        if (pct === 100) {
+          clearInterval(loadInt);
+          setTimeout(() => {
+            document.getElementById("preloader").classList.add("opacity-0", "pointer-events-none");
+            setTimeout(() => { document.getElementById("preloader").remove(); toggleModal("popup", true); }, 600);
+          }, 300);
+        }
+      }, 150);
 
-    function drawChart(idx) {
-      aktif = idx;
-      document.querySelectorAll("#tab-saham button").forEach((b, i) => b.className = `font-bold text-lg ${i===idx?'text-white':'text-white/55'}`);
-      document.getElementById("judul-saham").textContent = sahamList[idx].k + " Stock Price";
-      let x = (idx + 1) * 9301 + 49297, val = sahamList[idx].d;
-      const full = Array.from({length: 40}, () => (x = (x * 9301 + 49297) % 233280, val += (x / 233280 - 0.45) * sahamList[idx].d * 0.006));
-      const data = zoom ? full.slice(zoom[0], zoom[1] + 1) : full;
-      const min = Math.min(...data), max = Math.max(...data);
-      resetBtn.disabled = !zoom;
+      const target = new Date("2027-02-20T00:00:00+07:00").getTime();
+      setInterval(() => {
+        const s = Math.max(0, target - Date.now());
+        ["hari","jam","menit","detik"].forEach((k, i) => {
+          const val = [Math.floor(s/864e5), Math.floor(s/36e5)%24, Math.floor(s/6e4)%60, Math.floor(s/1e3)%60][i];
+          document.getElementById("cd-" + k).textContent = String(val).padStart(2, "0");
+        });
+      }, 1000);
 
-      const pts = data.map((v, i) => `${(80 + i * 900 / (data.length - 1)).toFixed(1)},${(380 - ((v - min) / (max - min || 1)) * 360).toFixed(1)}`).join(" ");
-      svg.innerHTML = [0,1,2,3,4,5].map(g => `<line x1="80" x2="980" y1="${20+g*72}" y2="${20+g*72}" stroke="#e5e7eb"/><text x="70" y="${25+g*72}" text-anchor="end" font-size="13" fill="#64748b">${Math.round(max - g*(max-min)/5).toLocaleString()}</text>`).join("") +
-        `<polyline fill="none" stroke="#1d6de6" stroke-width="3" points="${pts}"/>`;
-    }
-    svg.onpointerdown = e => dragStart = e.offsetX / svg.clientWidth * 1000;
-    svg.onpointerup = e => {
-      if (dragStart === null) return;
-      const end = e.offsetX / svg.clientWidth * 1000, start = zoom ? zoom[0] : 0, n = zoom ? zoom[1] - zoom[0] + 1 : 40;
-      const toIdx = px => Math.max(0, Math.min(39, start + Math.round(((px - 80) / 900) * (n - 1))));
-      const [a, b] = [toIdx(dragStart), toIdx(end)].sort((p, q) => p - q);
-      if (b - a >= 3) zoom = [a, b];
-      dragStart = null; drawChart(aktif);
-    };
-    resetBtn.onclick = () => { zoom = null; drawChart(aktif); };
-    drawChart(0);
+      // 3. SLIDER (DOTS + SWIPE)
+      document.querySelectorAll(".slider").forEach(slider => {
+        const slides = slider.querySelectorAll(".slide"), dotsBox = slider.querySelector(".dots");
+        let idx = 0, startX = 0;
+        dotsBox.innerHTML = [...slides].map((_, i) => `<button aria-label="Slide ${i+1}" class="h-2.5 rounded-full transition-all ${i===0?'w-8 bg-[#1d6de6]':'w-2.5 bg-slate-300'}"></button>`).join("");
+        const dots = dotsBox.querySelectorAll("button");
+        const show = n => {
+          idx = (n + slides.length) % slides.length;
+          slides.forEach((s, i) => { s.classList.toggle("hidden", i !== idx); s.classList.toggle("flex", i === idx); });
+          dots.forEach((d, i) => d.className = `h-2.5 rounded-full transition-all ${i===idx?'w-8 bg-[#1d6de6]':'w-2.5 bg-slate-300'}`);
+        };
+        dots.forEach((d, i) => d.onclick = () => show(i));
+        slider.addEventListener("touchstart", e => startX = e.touches[0].clientX, {passive:true});
+        slider.addEventListener("touchend", e => Math.abs(e.changedTouches[0].clientX - startX) > 40 && show(idx + (e.changedTouches[0].clientX < startX ? 1 : -1)));
+        setInterval(() => show(idx + 1), 5000);
+      });
 
-    // 5. SCROLL REVEAL & PROGRESS BAR
-    const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold: 0.1});
-    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
-    window.addEventListener("scroll", () => {
-      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-      document.getElementById("progress").style.transform = `scaleX(${Math.min(1, Math.max(0, pct))})`;
-      const topBtn = document.getElementById("to-top");
-      topBtn.classList.toggle("opacity-0", window.scrollY < 400);
-      topBtn.classList.toggle("pointer-events-none", window.scrollY < 400);
-      topBtn.classList.toggle("translate-y-3", window.scrollY < 400);
-    }, {passive: true});
-  </script>
-</body>
-</html>
+      // 4. INTERACTIVE STOCK CHART + DRAG ZOOM
+      const sahamList = [{k:"ASII",d:5450},{k:"UNTR",d:26000},{k:"AALI",d:6200},{k:"AUTO",d:2400},{k:"ASGR",d:1100},{k:"ACST",d:300}];
+      let aktif = 0, zoom = null, dragStart = null;
+      const svg = document.getElementById("grafik"), resetBtn = document.getElementById("reset-zoom");
+      document.getElementById("tab-saham").innerHTML = sahamList.map((s, i) => `<button class="font-bold text-lg ${i===0?'text-white':'text-white/55'}" onclick="zoom=null;drawChart(${i})">${s.k}</button>`).join("");
+
+      function drawChart(idx) {
+        aktif = idx;
+        document.querySelectorAll("#tab-saham button").forEach((b, i) => b.className = `font-bold text-lg ${i===idx?'text-white':'text-white/55'}`);
+        document.getElementById("judul-saham").textContent = sahamList[idx].k + " Stock Price";
+        let x = (idx + 1) * 9301 + 49297, val = sahamList[idx].d;
+        const full = Array.from({length: 40}, () => (x = (x * 9301 + 49297) % 233280, val += (x / 233280 - 0.45) * sahamList[idx].d * 0.006));
+        const data = zoom ? full.slice(zoom[0], zoom[1] + 1) : full;
+        const min = Math.min(...data), max = Math.max(...data);
+        resetBtn.disabled = !zoom;
+
+        const pts = data.map((v, i) => `${(80 + i * 900 / (data.length - 1)).toFixed(1)},${(380 - ((v - min) / (max - min || 1)) * 360).toFixed(1)}`).join(" ");
+        svg.innerHTML = [0,1,2,3,4,5].map(g => `<line x1="80" x2="980" y1="${20+g*72}" y2="${20+g*72}" stroke="#e5e7eb"/><text x="70" y="${25+g*72}" text-anchor="end" font-size="13" fill="#64748b">${Math.round(max - g*(max-min)/5).toLocaleString()}</text>`).join("") +
+          `<polyline fill="none" stroke="#1d6de6" stroke-width="3" points="${pts}"/>`;
+      }
+      svg.onpointerdown = e => dragStart = e.offsetX / svg.clientWidth * 1000;
+      svg.onpointerup = e => {
+        if (dragStart === null) return;
+        const end = e.offsetX / svg.clientWidth * 1000, start = zoom ? zoom[0] : 0, n = zoom ? zoom[1] - zoom[0] + 1 : 40;
+        const toIdx = px => Math.max(0, Math.min(39, start + Math.round(((px - 80) / 900) * (n - 1))));
+        const [a, b] = [toIdx(dragStart), toIdx(end)].sort((p, q) => p - q);
+        if (b - a >= 3) zoom = [a, b];
+        dragStart = null; drawChart(aktif);
+      };
+      resetBtn.onclick = () => { zoom = null; drawChart(aktif); };
+      drawChart(0);
+
+      // 5. SCROLL REVEAL ANIMATION
+      const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold: 0.1});
+      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+    </script>
+  </body>
+  </html>
