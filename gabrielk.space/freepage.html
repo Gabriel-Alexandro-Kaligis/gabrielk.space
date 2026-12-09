@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+<!-- This file is for Page 5: Free Content Page (freepage.html) -->
+<!-- Dedicated assets for Free Page: audio/*.mp3, images/free-*.jpg, images/cover-*.jpg -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -148,7 +150,7 @@
           <div>
             <p class="text-xs font-bold tracking-wider text-[#1d6de6] uppercase">Interactive Audio Deck</p>
             <h2 class="mt-1 text-2xl font-bold text-slate-900 sm:text-4xl">Spinning Cassette &amp; Music Player</h2>
-            <p class="mt-1 text-sm text-slate-600">Press play to spin the cassette reels and listen inside the browser, or load your own MP3 file.</p>
+            <p class="mt-1 text-sm text-slate-600">Press play to spin the cassette reels and listen to the full tracks, or load another MP3 file.</p>
           </div>
           <label class="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-5 py-2 text-sm font-semibold text-slate-700 transition duration-200 ease-out hover:border-[#1d6de6] hover:bg-blue-50 hover:text-[#0b3f9e] focus-within:ring-4 focus-within:ring-[#1d6de6]/20 active:scale-95">
             <span>+ Load Local MP3</span>
@@ -171,7 +173,7 @@
               <div id="vinyl-disc" class="vinyl-spin absolute -right-2 hidden size-48 items-center justify-center rounded-full border-4 border-slate-800 bg-slate-950 shadow-2xl sm:flex sm:size-56">
                 <div class="size-40 rounded-full border border-white/10 sm:size-48"></div>
                 <div class="absolute size-20 overflow-hidden rounded-full border-4 border-[#1d6de6] bg-white">
-                  <img id="vinyl-cover" src="images/free-top-artists.jpg" alt="Track Cover" class="size-full object-cover" />
+                  <img id="vinyl-cover" src="images/cover-hannah-montana.jpg" alt="Track Cover" class="size-full object-cover" />
                 </div>
                 <div class="absolute size-4 rounded-full bg-slate-900 ring-2 ring-white/80"></div>
               </div>
@@ -228,9 +230,9 @@
           <div class="flex flex-col justify-between bg-slate-950/35 p-6 backdrop-blur-xs sm:p-8 lg:p-10">
             <div>
               <div class="flex items-center gap-3">
-                <img id="player-thumb" src="images/free-top-artists.jpg" alt="Current Track Cover" class="size-14 rounded-2xl border border-white/20 object-cover shadow-md" />
+                <img id="player-thumb" src="images/cover-hannah-montana.jpg" alt="Current Track Cover" class="size-14 rounded-2xl border border-white/20 object-cover shadow-md" />
                 <div class="min-w-0">
-                  <p id="player-source-badge" class="text-xs font-bold tracking-wider text-[#f6c343] uppercase">Built-in Lo-Fi Synth</p>
+                  <p id="player-source-badge" class="text-xs font-bold tracking-wider text-[#f6c343] uppercase">Full Audio Track &bull; MP3</p>
                   <h3 id="player-title" class="truncate text-xl font-bold text-white sm:text-2xl">Hannah Montana</h3>
                   <p id="player-artist" class="truncate text-sm text-blue-200">Rex Orange County &bull; Bedroom Pop</p>
                 </div>
@@ -243,7 +245,7 @@
                   class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-[#f6c343]" />
                 <div class="mt-2 flex justify-between text-xs font-medium text-blue-200">
                   <span id="time-current">00:00</span>
-                  <span id="time-total">00:48</span>
+                  <span id="time-total">03:32</span>
                 </div>
               </div>
 
@@ -552,76 +554,56 @@
     showPhoto(0);
 
     // =========================================================================
-    // SPINNING CASSETTE & WEB AUDIO / LOCAL MP3 MUSIC PLAYER
+    // SPINNING CASSETTE & HTML5 MP3 MUSIC PLAYER
     // =========================================================================
-    // Built-in lo-fi tracks avoid missing file 404s; add `audioSrc: "audio/your-song.mp3"`
-    // to any track below if you decide to add real MP3 files to an audio/ folder later.
     const cassetteTracks = [
       {
         title: "Hannah Montana",
         artist: "Rex Orange County • Bedroom Pop",
         album: "Dream Fatigue (2026)",
         theme: "A nostalgic track about deep longing and looking back on meaningful memories with someone from your past.",
-        cover: "images/free-top-artists.jpg",
+        cover: "images/cover-hannah-montana.jpg",
+        src: "audio/hannah-montana.mp3",
         bpm: 88,
-        duration: 48,
+        duration: 212,
         lyrics: [
           "Oh, how I miss you, Hannah Montana",
           "Down in the valley, Hannah Montana",
           "Can you hear me as I call?",
           "Alone in the backseat, Hannah Montana"
-        ],
-        chords: [
-          [174.61, 220.00, 261.63, 329.63], // Fmaj7
-          [164.81, 196.00, 246.94, 293.66], // Em7
-          [146.83, 174.61, 220.00, 261.63], // Dm7
-          [130.81, 164.81, 196.00, 246.94]  // Cmaj7
-        ],
-        melody: [523.25, 440.00, 392.00, 329.63, 349.23, 392.00, 440.00, 392.00]
+        ]
       },
       {
         title: "Magnolia",
         artist: "Magnolia Celebration • Indie Alternative",
         album: "Fantasia (2022)",
         theme: "Explores inner struggle, vulnerability, and the quiet willpower to express deeply held feelings.",
-        cover: "images/free-wrapped-summary.jpg",
+        cover: "images/cover-magnolia.jpg",
+        src: "audio/magnolia.mp3",
         bpm: 80,
-        duration: 48,
+        duration: 254,
         lyrics: [
           "Wrecking balls and million stones",
           "Will never take away",
           "My strongest will to say",
           "The words you long to hear..."
-        ],
-        chords: [
-          [146.83, 185.00, 220.00, 277.18], // Dmaj7
-          [123.47, 146.83, 185.00, 220.00], // Bm7
-          [196.00, 246.94, 293.66, 369.99], // Gmaj7
-          [220.00, 277.18, 329.63, 369.99]  // A6
-        ],
-        melody: [440.00, 493.88, 554.37, 440.00, 369.99, 440.00, 493.88, 369.99]
+        ]
       },
       {
         title: "yako",
         artist: "Rehash • Indie Rock",
         album: "mock (2025)",
         theme: "Warm, sun-soaked indie rock guitars paired with bittersweet reflections on misunderstandings and moving on.",
-        cover: "images/free-playlist-lofe.jpg",
+        cover: "images/cover-yako.jpg",
+        src: "audio/yako.mp3",
         bpm: 92,
-        duration: 48,
+        duration: 203,
         lyrics: [
           "Why'd you break his heart",
           "I didn't mean no harm",
           "Warm up in the sun",
           "Do you even like the fun..."
-        ],
-        chords: [
-          [155.56, 196.00, 233.08, 293.66], // Ebmaj7
-          [130.81, 155.56, 196.00, 233.08], // Cm7
-          [207.65, 261.63, 311.13, 392.00], // Abmaj7
-          [233.08, 293.66, 349.23, 392.00]  // Bb6
-        ],
-        melody: [466.16, 523.25, 587.33, 466.16, 392.00, 466.16, 523.25, 392.00]
+        ]
       }
     ];
 
@@ -651,20 +633,17 @@
     const lyricsTheme = document.getElementById("lyrics-theme");
     const lyricsLinesEl = document.getElementById("lyrics-lines");
 
+    const deckAudio = new Audio();
+    deckAudio.preload = "metadata";
+    deckAudio.volume = Number(volumeInput.value) / 100;
+
     let trackIdx = 0;
     let deckPlaying = false;
-    let synthElapsed = 0;
-    let synthStep = 0;
-    let synthStepTimer = null;
-    let uiClockTimer = null;
-    let audioCtx = null;
-    let masterGain = null;
-    let warmFilter = null;
-    let customAudioEl = null;
+    let isCustomFile = false;
     let customObjectUrl = null;
 
     function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
+      const s = Math.max(0, Math.floor(sec || 0));
       return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
@@ -683,83 +662,6 @@
       playLabel.textContent = playing ? "Pause Track" : "Play Track";
     }
 
-    function ensureAudioContext() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
-        warmFilter = audioCtx.createBiquadFilter();
-        warmFilter.type = "lowpass";
-        warmFilter.frequency.value = 1150;
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = (Number(volumeInput.value) / 100) * 0.35;
-        warmFilter.connect(masterGain);
-        masterGain.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
-
-    function triggerSynthStep() {
-      if (!audioCtx || !deckPlaying || customAudioEl) return;
-      const track = cassetteTracks[trackIdx];
-      const now = audioCtx.currentTime;
-      const chord = track.chords[Math.floor(synthStep / 2) % track.chords.length];
-      const beatSec = 60 / track.bpm;
-
-      // Play warm electric-piano chord on every second step
-      if (synthStep % 2 === 0) {
-        chord.forEach((freq) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.11, now + 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + beatSec * 1.9);
-          osc.connect(gain);
-          gain.connect(warmFilter);
-          osc.start(now);
-          osc.stop(now + beatSec * 1.95);
-        });
-      }
-
-      // Play soft melody note and subtle bass root
-      const noteFreq = track.melody[synthStep % track.melody.length];
-      const melOsc = audioCtx.createOscillator();
-      const melGain = audioCtx.createGain();
-      melOsc.type = "sine";
-      melOsc.frequency.setValueAtTime(noteFreq, now);
-      melGain.gain.setValueAtTime(0.001, now);
-      melGain.gain.linearRampToValueAtTime(0.09, now + 0.03);
-      melGain.gain.exponentialRampToValueAtTime(0.001, now + beatSec * 0.9);
-      melOsc.connect(melGain);
-      melGain.connect(warmFilter);
-      melOsc.start(now);
-      melOsc.stop(now + beatSec * 0.95);
-
-      const bassOsc = audioCtx.createOscillator();
-      const bassGain = audioCtx.createGain();
-      bassOsc.type = "sine";
-      bassOsc.frequency.setValueAtTime(chord[0] / 2, now);
-      bassGain.gain.setValueAtTime(0.001, now);
-      bassGain.gain.linearRampToValueAtTime(0.16, now + 0.03);
-      bassGain.gain.exponentialRampToValueAtTime(0.001, now + beatSec * 0.85);
-      bassOsc.connect(bassGain);
-      bassGain.connect(masterGain);
-      bassOsc.start(now);
-      bassOsc.stop(now + beatSec * 0.9);
-
-      synthStep += 1;
-    }
-
-    function stopTimers() {
-      clearInterval(synthStepTimer);
-      clearInterval(uiClockTimer);
-      synthStepTimer = null;
-      uiClockTimer = null;
-    }
-
     function updateProgressDisplay(current, total) {
       const pct = total > 0 ? Math.min(100, (current / total) * 100) : 0;
       seekInput.value = pct;
@@ -774,7 +676,7 @@
         lyricsHeading.textContent = `${customName} — Local Audio`;
         lyricsAlbumBadge.textContent = "Custom File";
         lyricsTheme.textContent = "Playing your locally selected audio file on the spinning cassette deck.";
-        lyricsLinesEl.innerHTML = `<p class="text-sm text-blue-100/80 sm:col-span-2">Select any built-in track in the Playlist Queue above to view its featured lyric excerpt.</p>`;
+        lyricsLinesEl.innerHTML = `<p class="text-sm text-blue-100/80 sm:col-span-2">Select any track in the Playlist Queue above to view its featured lyric excerpt.</p>`;
         return;
       }
       lyricsHeading.textContent = `${track.title} — ${track.artist.split(" • ")[0]}`;
@@ -786,7 +688,7 @@
     }
 
     function highlightActiveLyric(pct) {
-      if (customAudioEl) return;
+      if (isCustomFile) return;
       const lines = lyricsLinesEl.querySelectorAll(".lyric-line");
       if (!lines.length) return;
       const activeLine = Math.min(lines.length - 1, Math.floor((pct / 100) * lines.length));
@@ -799,39 +701,26 @@
     }
 
     function startPlayback() {
-      if (customAudioEl) {
-        customAudioEl.volume = Number(volumeInput.value) / 100;
-        customAudioEl.play();
-        setSpinningState(true);
-        return;
+      deckAudio.volume = Number(volumeInput.value) / 100;
+      const playPromise = deckAudio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          setSpinningState(false);
+          deckStatus.textContent = "Audio unavailable • Check file";
+        });
       }
-
-      ensureAudioContext();
-      stopTimers();
       setSpinningState(true);
-
-      const track = cassetteTracks[trackIdx];
-      const stepMs = (60 / track.bpm) * 1000;
-      triggerSynthStep();
-      synthStepTimer = setInterval(triggerSynthStep, stepMs);
-      uiClockTimer = setInterval(() => {
-        synthElapsed = (synthElapsed + 0.25) % track.duration;
-        updateProgressDisplay(synthElapsed, track.duration);
-      }, 250);
     }
 
     function pausePlayback() {
-      stopTimers();
-      if (customAudioEl) {
-        customAudioEl.pause();
-      }
+      deckAudio.pause();
       setSpinningState(false);
     }
 
     function renderTrackList() {
       trackListEl.innerHTML = cassetteTracks
         .map((t, i) => {
-          const active = !customAudioEl && i === trackIdx;
+          const active = !isCustomFile && i === trackIdx;
           return `
             <button type="button" data-track-idx="${i}" class="flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-left transition duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c343] ${
               active
@@ -854,10 +743,7 @@
 
     function selectBuiltInTrack(index, autoplay) {
       pausePlayback();
-      if (customAudioEl) {
-        customAudioEl.pause();
-        customAudioEl = null;
-      }
+      isCustomFile = false;
       if (customObjectUrl) {
         URL.revokeObjectURL(customObjectUrl);
         customObjectUrl = null;
@@ -865,10 +751,11 @@
 
       trackIdx = (index + cassetteTracks.length) % cassetteTracks.length;
       const track = cassetteTracks[trackIdx];
-      synthElapsed = 0;
-      synthStep = 0;
 
-      playerSourceBadge.textContent = "Built-in Lo-Fi Synth";
+      deckAudio.src = track.src;
+      deckAudio.load();
+
+      playerSourceBadge.textContent = "Full Audio Track • MP3";
       playerTitle.textContent = track.title;
       playerArtist.textContent = track.artist;
       cassetteLabelTitle.textContent = track.title;
@@ -881,6 +768,29 @@
       renderTrackList();
       if (autoplay) startPlayback();
     }
+
+    deckAudio.addEventListener("loadedmetadata", () => {
+      const total = Number.isFinite(deckAudio.duration) ? deckAudio.duration : cassetteTracks[trackIdx].duration;
+      if (!isCustomFile) {
+        cassetteTracks[trackIdx].duration = total;
+        renderTrackList();
+      }
+      updateProgressDisplay(deckAudio.currentTime || 0, total);
+    });
+
+    deckAudio.addEventListener("timeupdate", () => {
+      const fallbackDur = isCustomFile ? 0 : cassetteTracks[trackIdx].duration;
+      const total = Number.isFinite(deckAudio.duration) ? deckAudio.duration : fallbackDur;
+      updateProgressDisplay(deckAudio.currentTime || 0, total);
+    });
+
+    deckAudio.addEventListener("ended", () => {
+      if (isCustomFile) {
+        setSpinningState(false);
+      } else {
+        selectBuiltInTrack(trackIdx + 1, true);
+      }
+    });
 
     document.getElementById("btn-play-pause").addEventListener("click", () => {
       if (deckPlaying) pausePlayback();
@@ -901,24 +811,16 @@
     });
 
     volumeInput.addEventListener("input", () => {
-      const vol = Number(volumeInput.value) / 100;
-      if (masterGain && audioCtx) {
-        masterGain.gain.setTargetAtTime(vol * 0.35, audioCtx.currentTime, 0.05);
-      }
-      if (customAudioEl) {
-        customAudioEl.volume = vol;
-      }
+      deckAudio.volume = Number(volumeInput.value) / 100;
     });
 
     seekInput.addEventListener("input", () => {
       const pct = Number(seekInput.value) / 100;
-      if (customAudioEl && Number.isFinite(customAudioEl.duration)) {
-        customAudioEl.currentTime = pct * customAudioEl.duration;
-        updateProgressDisplay(customAudioEl.currentTime, customAudioEl.duration);
-      } else {
-        const total = cassetteTracks[trackIdx].duration;
-        synthElapsed = pct * total;
-        updateProgressDisplay(synthElapsed, total);
+      const fallbackDur = isCustomFile ? 0 : cassetteTracks[trackIdx].duration;
+      const total = Number.isFinite(deckAudio.duration) ? deckAudio.duration : fallbackDur;
+      if (total > 0) {
+        deckAudio.currentTime = pct * total;
+        updateProgressDisplay(deckAudio.currentTime, total);
       }
     });
 
@@ -929,9 +831,10 @@
       pausePlayback();
       if (customObjectUrl) URL.revokeObjectURL(customObjectUrl);
 
+      isCustomFile = true;
       customObjectUrl = URL.createObjectURL(file);
-      customAudioEl = new Audio(customObjectUrl);
-      customAudioEl.volume = Number(volumeInput.value) / 100;
+      deckAudio.src = customObjectUrl;
+      deckAudio.load();
 
       const cleanName = file.name.replace(/\.[^/.]+$/, "");
       playerSourceBadge.textContent = "Local Audio File";
@@ -941,19 +844,6 @@
       cassetteBpm.textContent = "LOCAL MP3";
       renderLyricsPanel(null, cleanName);
       renderTrackList();
-
-      customAudioEl.addEventListener("loadedmetadata", () => {
-        updateProgressDisplay(0, customAudioEl.duration || 0);
-      });
-      customAudioEl.addEventListener("timeupdate", () => {
-        if (customAudioEl) {
-          updateProgressDisplay(customAudioEl.currentTime, customAudioEl.duration || 0);
-        }
-      });
-      customAudioEl.addEventListener("ended", () => {
-        setSpinningState(false);
-      });
-
       startPlayback();
     });
 
