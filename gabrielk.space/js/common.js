@@ -1,4 +1,4 @@
-// Shared navigation, modal, scroll progress, and footer helpers across all 5 pages
+// This file is for shared navigation, modal, scroll progress, and footer helpers across all 5 pages
 
 const PROJECT_PAGES = [
   ["index.html", "Home"],
