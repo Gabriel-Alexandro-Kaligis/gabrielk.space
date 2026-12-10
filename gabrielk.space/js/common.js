@@ -2,7 +2,7 @@
 
 const PROJECT_PAGES = [
   ["index.html", "Home"],
-  ["biodata.html", "About Me"],
+  ["biodata.html", "Biodata"],
   ["contact_us.html", "Contact Us"],
   ["posts.html", "Posts"],
   ["freepage.html", "Free Content"]
