@@ -145,7 +145,7 @@
 
     <!-- SPINNING CASSETTE MUSIC PLAYER -->
     <section id="cassette-player" class="bg-white py-14 lg:py-20">
-      <div class="mx-auto max-w-7xl px-6 lg:px-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="text-xs font-bold tracking-wider text-[#1d6de6] uppercase">Interactive Audio Deck</p>
@@ -158,9 +158,9 @@
           </label>
         </div>
 
-        <div class="mt-8 grid overflow-hidden rounded-[2rem] border border-slate-200 bg-linear-to-br from-[#061d4a] via-[#0b3f9e] to-[#1355c5] text-white shadow-xl lg:grid-cols-[1.1fr_1fr]">
+        <div class="mt-8 grid grid-cols-1 overflow-hidden rounded-[2rem] border border-slate-200 bg-linear-to-br from-[#061d4a] via-[#0b3f9e] to-[#1355c5] text-white shadow-xl lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <!-- Visual Cassette & Vinyl Stage -->
-          <div class="relative flex flex-col items-center justify-center overflow-hidden p-6 sm:p-10">
+          <div class="relative flex min-w-0 flex-col items-center justify-center overflow-hidden p-4 sm:p-10">
             <!-- Status Pill -->
             <div class="mb-6 flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase backdrop-blur-xs">
               <span id="deck-led" class="size-2.5 rounded-full bg-slate-400 transition"></span>
@@ -179,7 +179,7 @@
               </div>
 
               <!-- Cassette Tape Shell -->
-              <div class="relative z-10 w-full max-w-[340px] rounded-3xl border-2 border-white/25 bg-slate-900/95 p-4 shadow-2xl backdrop-blur-sm sm:mr-14 sm:p-5">
+              <div class="relative z-10 w-full max-w-[340px] rounded-3xl border-2 border-white/25 bg-slate-900/95 p-3 shadow-2xl backdrop-blur-sm sm:mr-14 sm:p-5">
                 <!-- Top Cassette Label -->
                 <div class="rounded-2xl bg-linear-to-r from-[#f6c343] to-[#f8d778] px-4 py-3 text-slate-900">
                   <div class="flex items-center justify-between text-[10px] font-extrabold tracking-widest uppercase">
@@ -190,26 +190,26 @@
                 </div>
 
                 <!-- Central Tape Window with Two Spinning Reels -->
-                <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-700 bg-slate-950 px-4 py-4">
+                <div class="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-slate-700 bg-slate-950 px-3 py-4 sm:gap-3 sm:px-4">
                   <!-- Left Reel -->
-                  <div id="reel-left" class="cassette-spin grid size-14 shrink-0 place-items-center rounded-full border-4 border-slate-600 bg-slate-800">
-                    <svg viewBox="0 0 36 36" class="size-9 text-white">
+                  <div id="reel-left" class="cassette-spin grid size-11 shrink-0 sm:size-14 place-items-center rounded-full border-4 border-slate-600 bg-slate-800">
+                    <svg viewBox="0 0 36 36" class="size-7 text-white sm:size-9">
                       <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3" />
                       <circle cx="18" cy="18" r="5" fill="#1d6de6" />
                     </svg>
                   </div>
 
                   <!-- Magnetic Tape Bridge -->
-                  <div class="flex flex-1 flex-col items-center gap-1.5">
+                  <div class="flex min-w-0 flex-1 flex-col items-center gap-1.5">
                     <div class="h-1.5 w-full rounded-full bg-slate-700">
                       <div id="tape-progress-mini" class="h-full w-0 rounded-full bg-[#f6c343] transition-all duration-200"></div>
                     </div>
-                    <span class="text-[10px] font-bold tracking-widest text-slate-400 uppercase">Stereo &bull; Type II</span>
+                    <span class="text-center text-[10px] font-bold tracking-wide text-slate-400 uppercase sm:tracking-widest">Stereo &bull; Type II</span>
                   </div>
 
                   <!-- Right Reel -->
-                  <div id="reel-right" class="cassette-spin grid size-14 shrink-0 place-items-center rounded-full border-4 border-slate-600 bg-slate-800">
-                    <svg viewBox="0 0 36 36" class="size-9 text-white">
+                  <div id="reel-right" class="cassette-spin grid size-11 shrink-0 sm:size-14 place-items-center rounded-full border-4 border-slate-600 bg-slate-800">
+                    <svg viewBox="0 0 36 36" class="size-7 text-white sm:size-9">
                       <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3" />
                       <circle cx="18" cy="18" r="5" fill="#1d6de6" />
                     </svg>
@@ -227,14 +227,14 @@
           </div>
 
           <!-- Audio Controls & Tracklist -->
-          <div class="flex flex-col justify-between bg-slate-950/35 p-6 backdrop-blur-xs sm:p-8 lg:p-10">
+          <div class="flex min-w-0 flex-col justify-between bg-slate-950/35 p-4 backdrop-blur-xs sm:p-8 lg:p-10">
             <div>
               <div class="flex items-center gap-3">
-                <img id="player-thumb" src="images/cover-hannah-montana.jpg" alt="Current Track Cover" class="size-14 rounded-2xl border border-white/20 object-cover shadow-md" />
+                <img id="player-thumb" src="images/cover-hannah-montana.jpg" alt="Current Track Cover" class="size-14 shrink-0 rounded-2xl border border-white/20 object-cover shadow-md" />
                 <div class="min-w-0">
                   <p id="player-source-badge" class="text-xs font-bold tracking-wider text-[#f6c343] uppercase">Full Audio Track &bull; MP3</p>
                   <h3 id="player-title" class="truncate text-xl font-bold text-white sm:text-2xl">Hannah Montana</h3>
-                  <p id="player-artist" class="truncate text-sm text-blue-200">Rex Orange County &bull; Bedroom Pop</p>
+                  <p id="player-artist" class="text-sm text-blue-200 sm:truncate">Rex Orange County &bull; Bedroom Pop</p>
                 </div>
               </div>
 
@@ -250,16 +250,16 @@
               </div>
 
               <!-- Transport Controls -->
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                  <button id="btn-prev-track" type="button" aria-label="Previous track" class="grid size-11 place-items-center rounded-full bg-white/15 text-base font-bold text-white transition duration-200 ease-out hover:bg-white/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 active:scale-95">
+              <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <div class="flex items-center justify-center gap-3">
+                  <button id="btn-prev-track" type="button" aria-label="Previous track" class="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-base font-bold text-white transition duration-200 ease-out hover:bg-white/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 active:scale-95">
                     &#9198;
                   </button>
-                  <button id="btn-play-pause" type="button" aria-label="Play or pause music" class="flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0b3f9e] shadow-lg transition duration-200 ease-out hover:scale-105 hover:bg-blue-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
+                  <button id="btn-play-pause" type="button" aria-label="Play or pause music" class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 py-3 whitespace-nowrap sm:flex-none sm:px-6 text-sm font-bold text-[#0b3f9e] shadow-lg transition duration-200 ease-out hover:scale-105 hover:bg-blue-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
                     <span id="play-icon">&#9654;</span>
                     <span id="play-label">Play Track</span>
                   </button>
-                  <button id="btn-next-track" type="button" aria-label="Next track" class="grid size-11 place-items-center rounded-full bg-white/15 text-base font-bold text-white transition duration-200 ease-out hover:bg-white/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 active:scale-95">
+                  <button id="btn-next-track" type="button" aria-label="Next track" class="grid size-11 shrink-0 place-items-center rounded-full bg-white/15 text-base font-bold text-white transition duration-200 ease-out hover:bg-white/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 active:scale-95">
                     &#9197;
                   </button>
                 </div>
@@ -269,7 +269,7 @@
                   <span class="text-xs font-semibold text-blue-200 uppercase">Vol</span>
                   <label for="audio-volume" class="sr-only">Volume</label>
                   <input id="audio-volume" type="range" min="0" max="100" value="70"
-                    class="h-1.5 w-24 cursor-pointer appearance-none rounded-full bg-white/25 accent-[#f6c343]" />
+                    class="h-1.5 min-w-0 flex-1 cursor-pointer sm:w-24 sm:flex-none appearance-none rounded-full bg-white/25 accent-[#f6c343]" />
                 </div>
               </div>
             </div>
@@ -282,7 +282,7 @@
           </div>
 
           <!-- Synchronized Lyrics & Song Theme Panel -->
-          <div id="lyrics-panel" class="border-t border-white/15 bg-slate-950/55 p-6 sm:p-8 lg:col-span-2">
+          <div id="lyrics-panel" class="min-w-0 border-t border-white/15 bg-slate-950/55 p-4 sm:p-8 lg:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p class="text-xs font-bold tracking-wider text-[#f6c343] uppercase">Featured Lyrics &amp; Song Notes</p>
@@ -291,7 +291,7 @@
               <span id="lyrics-album-badge" class="rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold text-blue-100">Dream Fatigue (2026)</span>
             </div>
             <p id="lyrics-theme" class="mt-2 text-sm leading-relaxed text-blue-100/90"></p>
-            <div id="lyrics-lines" class="mt-5 grid gap-2 rounded-2xl border border-white/10 bg-white/5 p-5 sm:grid-cols-2"></div>
+            <div id="lyrics-lines" class="mt-5 grid grid-cols-1 gap-2 rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-5 sm:grid-cols-2"></div>
             <p class="mt-3 text-xs text-blue-200/70">Featured chorus/highlight excerpt. Use <strong>+ Load Local MP3</strong> above to play your own audio file on the cassette deck.</p>
           </div>
         </div>
@@ -385,7 +385,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
           <nav aria-label="Footer Page Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-white/90">
             <a href="index.html" class="transition hover:text-[#f6c343]">Home</a>
-            <a href="biodata.html" class="transition hover:text-[#f6c343]">About Me</a>
+            <a href="biodata.html" class="transition hover:text-[#f6c343]">Biodata</a>
             <a href="contact_us.html" class="transition hover:text-[#f6c343]">Contact Us</a>
             <a href="posts.html" class="transition hover:text-[#f6c343]">Posts</a>
             <a href="freepage.html" class="transition hover:text-[#f6c343]">Free Content</a>
@@ -722,16 +722,16 @@
         .map((t, i) => {
           const active = !isCustomFile && i === trackIdx;
           return `
-            <button type="button" data-track-idx="${i}" class="flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-left transition duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c343] ${
+            <button type="button" data-track-idx="${i}" class="flex w-full items-center justify-between gap-3 rounded-2xl border px-3 py-2.5 sm:px-4 text-left transition duration-200 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c343] ${
               active
                 ? "border-[#f6c343]/70 bg-white/15 text-white"
                 : "border-white/10 bg-white/5 text-blue-100 hover:bg-white/10"
             }">
-              <div class="flex min-w-0 items-center gap-3">
+              <div class="flex min-w-0 flex-1 items-center gap-3">
                 <img src="${t.cover}" alt="" class="size-9 shrink-0 rounded-lg object-cover" />
                 <div class="min-w-0">
                   <p class="truncate text-sm font-semibold">${t.title}</p>
-                  <p class="truncate text-xs text-blue-200/80">${t.artist}</p>
+                  <p class="text-xs text-blue-200/80 sm:truncate">${t.artist}</p>
                 </div>
               </div>
               <span class="shrink-0 text-xs font-bold ${active ? "text-[#f6c343]" : "text-blue-200/70"}">${formatTime(t.duration)}</span>
