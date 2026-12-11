@@ -8,10 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
     html, body { width: 100%; max-width: 100%; overflow-x: hidden; scroll-padding-top: 6rem; }
     #kontak { background: #176fe0; }
+    .social-card { --brand: #0b3f9e; }
+    .social-card:hover { background: var(--brand); color: #fff; box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .45); }
+    .social-card:hover .social-icon { color: var(--brand); }
     .footer-art { background: url("images/BG-Footer.jpg") center top / 100% 100% no-repeat; }
     @media (max-width: 767px) { .footer-art { background-size: auto 390px; background-position: 28% top; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
@@ -22,7 +26,7 @@
 
   <!-- HEADER -->
   <header id="header" class="pointer-events-none fixed inset-x-0 top-0 z-40 transition">
-    <div id="progress" class="fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-[#f6c343]"></div>
+    <div id="progress" class="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-[#f6c343]" style="transform: scaleX(0)"></div>
     <div class="flex w-full max-w-full items-center justify-between p-3 md:items-start md:p-0">
       <a href="index.html" class="pointer-events-auto block rounded-full bg-white/95 px-3.5 py-2 shadow-sm md:rounded-none md:rounded-br-[2.5rem] md:bg-white md:px-7 md:py-5 lg:px-10 lg:py-6">
         <img src="images/astra-logo-biru.svg" alt="Astra Logo" class="h-6 w-auto md:h-9 lg:h-11" />
@@ -221,18 +225,52 @@
     <div class="footer-art absolute inset-x-0 top-0 h-[390px] md:h-full"></div>
     <div class="relative mx-auto grid max-w-7xl px-6 pt-[370px] pb-12 md:min-h-[540px] md:grid-cols-2 md:items-center md:py-16 lg:px-12">
       <div class="md:col-start-2">
-        <h2 class="text-4xl font-bold sm:text-5xl">Connect with Us</h2>
-        <p class="mt-4 text-lg text-white/95">Be part of our passionate community connected toward a sustainable future.</p>
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <div id="sosmed-links" class="flex flex-wrap gap-2.5"></div>
-          <a href="contact_us.html" class="rounded-full bg-white px-6 py-3 font-semibold text-slate-900 transition duration-200 ease-out hover:bg-slate-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50">Contact Us &rsaquo;</a>
+        <h2 class="text-4xl font-bold sm:text-5xl">Connect With Us</h2>
+        <p class="mt-4 text-lg text-white/95">Join our passionate community, connected by a shared vision for a sustainable future.</p>
+
+        <h3 class="mt-8 text-sm font-bold tracking-[0.2em] text-blue-100 uppercase">Follow Us on Social Media</h3>
+        <div id="social-grid" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-xl">
+          <a href="https://www.instagram.com/SATU_indonesia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @SATU_indonesia" style="--brand:#e1306c" class="social-card group flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 p-3.5 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
+            <span class="social-icon grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-[var(--brand)] transition duration-300 group-hover:scale-110 group-hover:rotate-6"><i class="fa-brands fa-instagram"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold">Instagram</span><span class="block truncate text-xs text-white/80">@SATU_indonesia</span></span>
+            <span class="ml-auto text-lg opacity-60 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">&nearr;</span>
+          </a>
+          <a href="https://id-id.facebook.com/semangatastraterpadu/" target="_blank" rel="noopener noreferrer" aria-label="Facebook: Semangat Astra Terpadu" style="--brand:#1877f2" class="social-card group flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 p-3.5 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
+            <span class="social-icon grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-[var(--brand)] transition duration-300 group-hover:scale-110 group-hover:rotate-6"><i class="fa-brands fa-facebook-f"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold">Facebook</span><span class="block truncate text-xs text-white/80">Semangat Astra Terpadu</span></span>
+            <span class="ml-auto text-lg opacity-60 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">&nearr;</span>
+          </a>
+          <a href="https://www.tiktok.com/@satu_indonesia" target="_blank" rel="noopener noreferrer" aria-label="TikTok: @satu_indonesia" style="--brand:#111827" class="social-card group flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 p-3.5 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
+            <span class="social-icon grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-[var(--brand)] transition duration-300 group-hover:scale-110 group-hover:rotate-6"><i class="fa-brands fa-tiktok"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold">TikTok</span><span class="block truncate text-xs text-white/80">@satu_indonesia</span></span>
+            <span class="ml-auto text-lg opacity-60 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">&nearr;</span>
+          </a>
+          <a href="https://www.youtube.com/@SATUIndonesiaAwards" target="_blank" rel="noopener noreferrer" aria-label="YouTube: SATU Indonesia Awards" style="--brand:#ff0000" class="social-card group flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 p-3.5 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
+            <span class="social-icon grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-[var(--brand)] transition duration-300 group-hover:scale-110 group-hover:rotate-6"><i class="fa-brands fa-youtube"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold">YouTube</span><span class="block truncate text-xs text-white/80">SATU Indonesia Awards</span></span>
+            <span class="ml-auto text-lg opacity-60 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">&nearr;</span>
+          </a>
+          <a href="https://twitter.com/satu_indonesia" target="_blank" rel="noopener noreferrer" aria-label="X: @satu_indonesia" style="--brand:#000000" class="social-card group flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 p-3.5 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
+            <span class="social-icon grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-[var(--brand)] transition duration-300 group-hover:scale-110 group-hover:rotate-6"><i class="fa-brands fa-x-twitter"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold">X</span><span class="block truncate text-xs text-white/80">@satu_indonesia</span></span>
+            <span class="ml-auto text-lg opacity-60 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">&nearr;</span>
+          </a>
+          <a href="https://www.linkedin.com/company/pt.-astra-international" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: PT Astra International Tbk" style="--brand:#0a66c2" class="social-card group flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 p-3.5 backdrop-blur-sm transition duration-300 ease-out hover:-translate-y-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 active:scale-95">
+            <span class="social-icon grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-[var(--brand)] transition duration-300 group-hover:scale-110 group-hover:rotate-6"><i class="fa-brands fa-linkedin-in"></i></span>
+            <span class="min-w-0"><span class="block text-sm font-bold">LinkedIn</span><span class="block truncate text-xs text-white/80">PT Astra International Tbk</span></span>
+            <span class="ml-auto text-lg opacity-60 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">&nearr;</span>
+          </a>
+        </div>
+
+        <div class="mt-8">
+          <a href="contact_us.html" class="inline-block rounded-full bg-white px-6 py-3 font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-slate-100 active:translate-y-0">Contact Us &rsaquo;</a>
         </div>
       </div>
     </div>
     <div class="relative border-t border-white/25 bg-[#0758bd]/45 px-6 py-6 text-sm lg:px-12">
       <div class="mx-auto flex max-w-7xl flex-col gap-5">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
-          <nav aria-label="Footer Page Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-white/90">
+          <nav aria-label="Footer page navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-white/90">
             <a href="index.html" class="transition hover:text-[#f6c343]">Home</a>
             <a href="biodata.html" class="transition hover:text-[#f6c343]">Biodata</a>
             <a href="contact_us.html" class="transition hover:text-[#f6c343]">Contact Us</a>
@@ -250,7 +288,7 @@
             <span class="h-6 w-px bg-white/50"></span>
             <img src="https://www.astra.co.id/_nuxt/satuindo-logo.jnaawwXK.png" alt="SATU Indonesia" class="h-7" />
           </div>
-          <p class="text-center md:text-right">Copyright PT Astra International 2026. Final project recreation for FTI UNAI.</p>
+          <p class="text-center md:text-right">Copyright PT Astra International 2026. Recreated page for the FTI UNAI final project.</p>
         </div>
       </div>
     </div>
@@ -258,7 +296,148 @@
 
   <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" class="pointer-events-none fixed right-5 bottom-5 z-30 grid size-12 translate-y-3 place-items-center rounded-full bg-[#1d6de6] text-white opacity-0 shadow-xl transition duration-200 ease-out hover:bg-[#1557c9]">&uarr;</button>
 
-  <script src="js/common.js"></script>
+  <script>
+// This file is for shared navigation, modal, scroll progress, and footer helpers across all 5 pages
+
+const PROJECT_PAGES = [
+  ["index.html", "Home"],
+  ["biodata.html", "About Me"],
+  ["contact_us.html", "Contact Us"],
+  ["posts.html", "Posts"],
+  ["freepage.html", "Free Content"]
+];
+
+const SECTION_LINKS_ID = [
+  ["#sekilas", "Sekilas Astra"],
+  ["#triple-p", "Triple-P Roadmap"],
+  ["#program", "Program & Kegiatan"],
+  ["#berita", "Berita"],
+  ["#saham", "Harga Saham"],
+  ["#laporan", "Laporan"],
+  ["#kontak", "Kontak"]
+];
+
+const SECTION_LINKS_EN = [
+  ["#sekilas", "Astra at a Glance"],
+  ["#triple-p", "Triple-P Roadmap"],
+  ["#program", "Programs & Activities"],
+  ["#berita", "News & Articles"],
+  ["#saham", "Stock Price"],
+  ["#laporan", "Reports"],
+  ["#kontak", "Contact"]
+];
+
+const SOSMED_ICONS = [
+  ["IG", "https://instagram.com/SATU_indonesia/", "Instagram Astra"],
+  ["TT", "https://tiktok.com/@satu_indonesia", "TikTok Astra"],
+  ["X", "https://twitter.com/satu_indonesia", "X Astra"],
+  ["FB", "https://facebook.com/semangatastraterpadu/", "Facebook Astra"],
+  ["IN", "https://linkedin.com/company/pt.-astra-international", "LinkedIn Astra"],
+  ["YT", "https://youtube.com/@SATUIndonesiaAwards", "YouTube Astra"]
+];
+
+// Normalize current filename so active state works with or without .html extension
+function getCurrentPage() {
+  const file = window.location.pathname.split("/").pop();
+  if (!file) return "index.html";
+  return file.endsWith(".html") ? file : `${file}.html`;
+}
+
+// Toggle fullscreen navigation menu or promotional modal
+function toggleModal(id, show) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle("hidden", !show);
+  el.classList.toggle("flex", show);
+  if (show) {
+    requestAnimationFrame(() => el.classList.remove("opacity-0"));
+  } else {
+    el.classList.add("opacity-0");
+  }
+  document.body.classList.toggle("overflow-hidden", show);
+}
+
+(function initCommonLayout() {
+  const currentPage = getCurrentPage();
+  const isHome = currentPage === "index.html";
+
+  // Populate tablet & desktop top pill navigation
+  const desktopNav = document.getElementById("desktop-nav");
+  if (desktopNav) {
+    desktopNav.innerHTML = PROJECT_PAGES.map(([href, label]) => {
+      const active = currentPage === href;
+      return `<a href="${href}" ${active ? 'aria-current="page"' : ""} class="whitespace-nowrap rounded-full px-2.5 py-1.5 transition duration-200 ease-out lg:px-4 lg:py-2 ${
+        active
+          ? "bg-[#1d6de6] text-white shadow-sm"
+          : "text-slate-700 hover:bg-blue-50 hover:text-[#1d6de6]"
+      }">${label}</a>`;
+    }).join("");
+  }
+
+  // Populate fullscreen drawer project page links
+  const pageNavDrawer = document.getElementById("drawer-pages");
+  if (pageNavDrawer) {
+    const activeBadgeText = isHome ? "Aktif" : "Active";
+    pageNavDrawer.innerHTML = PROJECT_PAGES.map(([href, label]) => {
+      const active = currentPage === href;
+      return `<li><a href="${href}" onclick="toggleModal('menu',false)" ${active ? 'aria-current="page"' : ""} class="inline-flex items-center gap-3 py-1.5 transition duration-200 ease-out hover:translate-x-2 ${
+        active ? "text-[#f6c343]" : "text-white hover:text-white/75"
+      }">${label}${active ? `<span class="rounded-full bg-white/15 px-3 py-0.5 text-xs font-semibold tracking-wide text-white uppercase">${activeBadgeText}</span>` : ""}</a></li>`;
+    }).join("");
+  }
+
+  // Populate fullscreen drawer homepage section jump links
+  const sectionNav = document.getElementById("nav-links");
+  if (sectionNav) {
+    const sectionList = isHome ? SECTION_LINKS_ID : SECTION_LINKS_EN;
+    sectionNav.innerHTML = sectionList.map(([hash, label]) => {
+      const href = isHome ? hash : `index.html${hash}`;
+      return `<li><a href="${href}" onclick="toggleModal('menu',false)" class="block py-1.5 text-white/85 transition duration-200 ease-out hover:translate-x-2 hover:text-white">${label}</a></li>`;
+    }).join("");
+  }
+
+  // Highlight active page link in footer navigation
+  document.querySelectorAll("footer nav a").forEach((link) => {
+    if (link.getAttribute("href") === currentPage) {
+      link.setAttribute("aria-current", "page");
+      link.classList.add("font-bold", "text-[#f6c343]", "underline", "underline-offset-4");
+    }
+  });
+
+  // Render footer social media icon links
+  const sosmedBox = document.getElementById("sosmed-links");
+  if (sosmedBox) {
+    sosmedBox.innerHTML = SOSMED_ICONS.map(([label, url, title]) =>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${title}" class="grid size-11 place-items-center rounded-full bg-white text-xs font-bold text-[#176fe0] transition duration-200 ease-out hover:scale-110 active:scale-95">${label}</a>`
+    ).join("");
+  }
+
+  // Close open modals on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      toggleModal("menu", false);
+      toggleModal("popup", false);
+    }
+  });
+
+  // Update scroll progress bar and back-to-top button visibility
+  window.addEventListener("scroll", () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? window.scrollY / docHeight : 0;
+    const progress = document.getElementById("progress");
+    if (progress) {
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, pct))})`;
+    }
+    const topBtn = document.getElementById("to-top");
+    if (topBtn) {
+      const hidden = window.scrollY < 400;
+      topBtn.classList.toggle("opacity-0", hidden);
+      topBtn.classList.toggle("pointer-events-none", hidden);
+      topBtn.classList.toggle("translate-y-3", hidden);
+    }
+  }, { passive: true });
+})();
+  </script>
   <script>
     const form = document.getElementById("registration-form");
     const statusBox = document.getElementById("form-status");
